@@ -1,0 +1,264 @@
+@layer tokens {
+	:root {
+		/* @token-group Typography / Family */
+		/** Temporary system stack. Font faces can change without changing roles. */
+		--font-sans:
+			system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		--font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+		/* @token-group Typography / Reference face */
+		/** Reference specimens only. These do not select the workbench fonts. */
+		--font-face-inter: "Inter", sans-serif;
+		--font-face-outfit: "Outfit", sans-serif;
+		--font-face-source-sans: "Source Sans 3", sans-serif;
+		--font-face-garamond: "EB Garamond", serif;
+		--font-face-baskerville: "Libre Baskerville", serif;
+		--font-face-bodoni: "Bodoni Moda", serif;
+		--font-face-slab: "Roboto Slab", serif;
+		--font-face-mono: "IBM Plex Mono", monospace;
+		--font-face-handwritten: "Caveat", cursive;
+		--font-face-display: "Bebas Neue", sans-serif;
+
+		/* @token-group Typography / Size */
+		--text-xxs: 0.625rem;
+		--text-xxs--line-height: 1;
+		--text-xxs--letter-spacing: 0em;
+		--text-xs: 0.75rem;
+		--text-xs--line-height: 1.5;
+		--text-xs--letter-spacing: 0em;
+		--text-sm: 0.875rem;
+		--text-sm--line-height: 1.5;
+		--text-sm--letter-spacing: 0em;
+		--text-md: 1rem;
+		--text-md--line-height: 1.5;
+		--text-md--letter-spacing: 0em;
+		--text-lg: 1.125rem;
+		--text-lg--line-height: 1.5;
+		--text-lg--letter-spacing: 0em;
+		--text-xl: 1.25rem;
+		--text-xl--line-height: 1.2;
+		--text-xl--letter-spacing: 0em;
+		--text-2xl: 1.5rem;
+		--text-2xl--line-height: 1.2;
+		--text-2xl--letter-spacing: 0em;
+		--text-3xl: 1.875rem;
+		--text-3xl--line-height: 1.2;
+		--text-3xl--letter-spacing: 0em;
+		--text-4xl: 2.25rem;
+		--text-4xl--line-height: 1.2;
+		--text-4xl--letter-spacing: -0.02em;
+		--text-5xl: 3rem;
+		--text-5xl--line-height: 1.2;
+		--text-5xl--letter-spacing: -0.02em;
+		--text-6xl: 3.75rem;
+		--text-6xl--line-height: 1.2;
+		--text-6xl--letter-spacing: -0.02em;
+		--text-7xl: 4.5rem;
+		--text-7xl--line-height: 1.2;
+		--text-7xl--letter-spacing: -0.02em;
+
+		/* @token-group Typography / Weight */
+		/** Large display text only. */
+		--weight-light: 300;
+		--weight-regular: 400;
+		--weight-medium: 500;
+		--weight-semibold: 600;
+
+		/* @token-group Spacing / Scale */
+		--space-0: 0rem;
+		--space-0-5: 0.125rem;
+		--space-1: 0.25rem;
+		--space-1-5: 0.375rem;
+		--space-2: 0.5rem;
+		--space-3: 0.75rem;
+		--space-4: 1rem;
+		--space-5: 1.25rem;
+		--space-6: 1.5rem;
+		--space-8: 2rem;
+		--space-10: 2.5rem;
+		--space-12: 3rem;
+		--space-16: 4rem;
+		--space-20: 5rem;
+		--space-24: 6rem;
+
+		/* @token-group Geometry / Scale */
+		--radius-none: 0rem;
+		--radius-small: 0.25rem;
+		--radius-medium: 0.5rem;
+		--radius-large: 1rem;
+		--radius-pill: 9999px;
+		--border-width-thin: 1px;
+		--border-width-thick: 2px;
+		--shadow-raised-shape: 0 0.125rem 0.5rem;
+		--shadow-overlay-shape: 0 0.5rem 1.5rem;
+
+		/* @token-group Containers / Scale */
+		/** A prose ceiling, not a guaranteed character count. */
+		--measure-reading: 42rem;
+		/** Outer page ceiling, including its inline gutters. */
+		--measure-page: 90rem;
+
+		/* @token-group Solarized / Palette */
+		/** Ethan Schoonover’s Solarized palette, expressed in OKLCH. https://ethanschoonover.com/solarized/ */
+		--solarized-base03: oklch(0.267337 0.048612 219.817); /* #002b36 */
+		--solarized-base02: oklch(0.309207 0.05176 219.652); /* #073642 */
+		--solarized-base01: oklch(0.523013 0.028303 219.136); /* #586e75 */
+		--solarized-base00: oklch(0.568165 0.028508 221.899); /* #657b83 */
+		--solarized-base0: oklch(0.65368 0.019724 205.262); /* #839496 */
+		--solarized-base1: oklch(0.697899 0.015902 196.794); /* #93a1a1 */
+		--solarized-base2: oklch(0.930609 0.026033 92.402); /* #eee8d5 */
+		--solarized-base3: oklch(0.973528 0.026053 90.095); /* #fdf6e3 */
+		--solarized-yellow: oklch(0.654479 0.134015 85.719); /* #b58900 */
+		--solarized-orange: oklch(0.580814 0.173222 39.5); /* #cb4b16 */
+		--solarized-red: oklch(0.586261 0.206442 27.117); /* #dc322f */
+		--solarized-magenta: oklch(0.592363 0.202478 355.894); /* #d33682 */
+		--solarized-violet: oklch(0.582316 0.126145 279.101); /* #6c71c4 */
+		--solarized-blue: oklch(0.614879 0.139389 244.927); /* #268bd2 */
+		--solarized-cyan: oklch(0.643664 0.101908 187.384); /* #2aa198 */
+		--solarized-green: oklch(0.644391 0.15085 118.597); /* #859900 */
+
+		/* @token-group Solarized / Contrast adjustments */
+		/** Accessible UI derivatives; the reference palette above is unchanged. */
+		--solarized-muted-ink: color-mix(
+			in oklab,
+			var(--solarized-base01) 88%,
+			var(--solarized-base03)
+		);
+		--solarized-soft-text: color-mix(
+			in oklab,
+			var(--solarized-base1) 70%,
+			var(--solarized-base2)
+		);
+		--solarized-blue-ink: color-mix(
+			in oklab,
+			var(--solarized-blue) 64%,
+			var(--solarized-base03)
+		);
+		--solarized-blue-deep: color-mix(
+			in oklab,
+			var(--solarized-blue) 54%,
+			var(--solarized-base03)
+		);
+		--solarized-blue-pressed: color-mix(
+			in oklab,
+			var(--solarized-blue) 44%,
+			var(--solarized-base03)
+		);
+		--solarized-blue-bright: color-mix(
+			in oklab,
+			var(--solarized-blue) 60%,
+			var(--solarized-base3)
+		);
+		--solarized-blue-pale: color-mix(
+			in oklab,
+			var(--solarized-blue) 45%,
+			var(--solarized-base3)
+		);
+		--solarized-blue-highlight: color-mix(
+			in oklab,
+			var(--solarized-blue) 30%,
+			var(--solarized-base3)
+		);
+		--solarized-red-ink: color-mix(
+			in oklab,
+			var(--solarized-red) 60%,
+			var(--solarized-base03)
+		);
+		--solarized-red-bright: color-mix(
+			in oklab,
+			var(--solarized-red) 65%,
+			var(--solarized-base3)
+		);
+		--solarized-green-ink: color-mix(
+			in oklab,
+			var(--solarized-green) 50%,
+			var(--solarized-base03)
+		);
+		--solarized-green-bright: color-mix(
+			in oklab,
+			var(--solarized-green) 65%,
+			var(--solarized-base3)
+		);
+		--solarized-yellow-ink: color-mix(
+			in oklab,
+			var(--solarized-yellow) 50%,
+			var(--solarized-base03)
+		);
+		--solarized-yellow-bright: color-mix(
+			in oklab,
+			var(--solarized-yellow) 65%,
+			var(--solarized-base3)
+		);
+		--solarized-orange-ink: color-mix(
+			in oklab,
+			var(--solarized-orange) 80%,
+			var(--solarized-base03)
+		);
+
+		/* @token-group Scaffolding / Color */
+		/** Provisional feedback ramps, not a final brand palette. */
+		--blue-50: oklch(97% 0.02 255);
+		--blue-200: oklch(86% 0.06 255);
+		--blue-800: oklch(38% 0.09 255);
+		--blue-950: oklch(23% 0.04 255);
+		--green-50: oklch(97% 0.02 150);
+		--green-200: oklch(86% 0.06 150);
+		--green-800: oklch(38% 0.09 150);
+		--green-950: oklch(23% 0.04 150);
+		--amber-50: oklch(97% 0.02 80);
+		--amber-200: oklch(86% 0.06 80);
+		--amber-800: oklch(38% 0.09 80);
+		--amber-950: oklch(23% 0.04 80);
+		--red-50: oklch(97% 0.02 25);
+		--red-200: oklch(86% 0.06 25);
+		--red-800: oklch(38% 0.09 25);
+		--red-950: oklch(23% 0.04 25);
+
+		/* @token-group Dtools / Palette */
+		/** Reference colors from dtools/libexec/dask/style.css (dark mode). */
+		--dtools-bg: oklch(0.227741 0.01057 163.864); /* #181e1b */
+		--dtools-card: oklch(0.274533 0.015587 160.873); /* #212a25 */
+		--dtools-text: oklch(0.930326 0.010007 155.088); /* #e3eae5 */
+		--dtools-muted: oklch(0.748177 0.022746 158.408); /* #a2b2a8 */
+		--dtools-border: oklch(0.391203 0.021429 158.241); /* #3c4941 */
+		--dtools-accent: oklch(0.586424 0.092165 159.863); /* #458d69 */
+		--dtools-selected: oklch(0.339326 0.038941 157.921); /* #263e30 */
+		--dtools-error: oklch(0.75433 0.114189 20.091); /* #ef9191 */
+
+		/* @token-group Dtools / Contrast adjustments */
+		/** Lift green actions for readable labels and links on every surface. */
+		--dtools-action: color-mix(
+			in oklab,
+			var(--dtools-accent) 75%,
+			var(--dtools-text)
+		);
+		--dtools-action-hover: color-mix(
+			in oklab,
+			var(--dtools-accent) 40%,
+			var(--dtools-text)
+		);
+
+		/* @token-group Scaffolding / Navy */
+		/** Cool blue-gray ramp for the default dark theme. */
+		--navy-50: oklch(85% 0.018 260);
+		--navy-100: oklch(81% 0.022 260);
+		--navy-200: oklch(77% 0.025 260);
+		--navy-500: oklch(65% 0.04 260);
+		--navy-700: oklch(35% 0.045 260);
+		--navy-800: oklch(28% 0.045 260);
+		--navy-900: oklch(22% 0.04 260);
+		--navy-950: oklch(17% 0.035 260);
+
+		/* @token-group Scaffolding / Neutral */
+		/** Temporary neutrals, not a personal brand palette. */
+		--neutral-0: oklch(100% 0 0);
+		--neutral-50: oklch(98% 0 0);
+		--neutral-100: oklch(95% 0 0);
+		--neutral-200: oklch(88% 0 0);
+		--neutral-500: oklch(51% 0 0);
+		--neutral-700: oklch(36% 0 0);
+		--neutral-800: oklch(26% 0 0);
+		--neutral-900: oklch(20% 0 0);
+		--neutral-950: oklch(15% 0 0);
+	}
+}

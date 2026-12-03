@@ -1,0 +1,379 @@
+@layer contexts {
+	/** Explicit light restores the theme when nested inside a dark workbench. */
+	[data-theme="light"] {
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--neutral-50);
+		--surface-1: var(--neutral-0);
+		--surface-2: var(--neutral-100);
+		--surface-3: var(--neutral-200);
+		--text-on-surface-0: var(--neutral-950);
+		--text-on-surface-1: var(--neutral-950);
+		--text-on-surface-2: var(--neutral-950);
+		--text-on-surface-3: var(--neutral-950);
+		--text-secondary-on-surface-0: var(--neutral-700);
+		--text-secondary-on-surface-1: var(--neutral-700);
+		--text-secondary-on-surface-2: var(--neutral-700);
+		--text-secondary-on-surface-3: var(--neutral-700);
+		--border-on-surface-0: var(--neutral-200);
+		--border-on-surface-1: var(--neutral-200);
+		--border-on-surface-2: var(--neutral-200);
+		--border-on-surface-3: var(--neutral-500);
+		--text-primary: var(--neutral-950);
+		--text-secondary: var(--neutral-700);
+		--text-muted: var(--neutral-500);
+		--border-default: var(--neutral-200);
+		--border-strong: var(--neutral-500);
+
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--neutral-950) 18%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--neutral-950);
+		--action-primary-fg: var(--neutral-0);
+		--action-primary-border: var(--neutral-950);
+		--action-primary-hover-bg: var(--neutral-700);
+		--action-primary-active-bg: var(--neutral-800);
+		--action-secondary-bg: var(--neutral-0);
+		--action-secondary-fg: var(--neutral-950);
+		--action-secondary-border: var(--neutral-500);
+		--action-secondary-hover-bg: var(--neutral-100);
+		--action-secondary-active-bg: var(--neutral-200);
+		--action-link-fg: var(--neutral-700);
+		--action-link-hover-fg: var(--neutral-950);
+		--action-link-active-fg: var(--neutral-700);
+		--control-disabled-bg: var(--neutral-100);
+		--control-disabled-fg: var(--neutral-700);
+		--control-disabled-border: var(--neutral-200);
+		--focus-ring: var(--neutral-700);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--text-on-surface-1);
+		--field-border: var(--neutral-500);
+		--field-hover-border: var(--neutral-950);
+		--field-placeholder: var(--neutral-700);
+		--field-readonly-bg: var(--surface-2);
+		/** Invalid remains neutral for now. Explicit error text supplies the meaning. */
+		--field-invalid-border: var(--neutral-950);
+		--field-error-fg: var(--neutral-950);
+
+		/* @token-group Feedback / Role */
+		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
+		--feedback-info-bg: var(--blue-50);
+		--feedback-info-fg: var(--blue-800);
+		--feedback-info-border: var(--blue-800);
+		--feedback-success-bg: var(--green-50);
+		--feedback-success-fg: var(--green-800);
+		--feedback-success-border: var(--green-800);
+		--feedback-warning-bg: var(--amber-50);
+		--feedback-warning-fg: var(--amber-800);
+		--feedback-warning-border: var(--amber-800);
+		--feedback-error-bg: var(--red-50);
+		--feedback-error-fg: var(--red-800);
+		--feedback-error-border: var(--red-800);
+		--feedback-status-bg: var(--surface-2);
+		--feedback-status-fg: var(--text-on-surface-2);
+		--feedback-status-border: var(--border-strong);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--text-on-surface-3);
+		--feedback-toast-border: var(--border-on-surface-3);
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Surfaces / Demonstration */
+		--surface-demo-incorrect-fg: var(--neutral-200);
+	}
+
+	[data-surface="0"] {
+		/* @token-group Surfaces / Local context */
+		--surface-background: var(--surface-0);
+		--surface-foreground: var(--text-on-surface-0);
+		--surface-secondary: var(--text-secondary-on-surface-0);
+		--surface-border: var(--border-on-surface-0);
+	}
+
+	[data-surface="1"] {
+		/* @token-group Surfaces / Local context */
+		--surface-background: var(--surface-1);
+		--surface-foreground: var(--text-on-surface-1);
+		--surface-secondary: var(--text-secondary-on-surface-1);
+		--surface-border: var(--border-on-surface-1);
+	}
+
+	[data-surface="2"] {
+		/* @token-group Surfaces / Local context */
+		--surface-background: var(--surface-2);
+		--surface-foreground: var(--text-on-surface-2);
+		--surface-secondary: var(--text-secondary-on-surface-2);
+		--surface-border: var(--border-on-surface-2);
+	}
+
+	[data-surface="3"] {
+		/* @token-group Surfaces / Local context */
+		--surface-background: var(--surface-3);
+		--surface-foreground: var(--text-on-surface-3);
+		--surface-secondary: var(--text-secondary-on-surface-3);
+		--surface-border: var(--border-on-surface-3);
+	}
+
+	[data-theme="dark"] {
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--navy-950);
+		--surface-1: var(--navy-900);
+		--surface-2: var(--navy-800);
+		--surface-3: var(--navy-700);
+		--text-on-surface-0: var(--navy-50);
+		--text-on-surface-1: var(--navy-50);
+		--text-on-surface-2: var(--navy-50);
+		--text-on-surface-3: var(--navy-50);
+		--text-secondary-on-surface-0: var(--navy-200);
+		--text-secondary-on-surface-1: var(--navy-200);
+		--text-secondary-on-surface-2: var(--navy-200);
+		--text-secondary-on-surface-3: var(--navy-200);
+		--border-on-surface-0: var(--navy-700);
+		--border-on-surface-1: var(--navy-700);
+		--border-on-surface-2: var(--navy-500);
+		--border-on-surface-3: var(--navy-500);
+		--text-primary: var(--navy-50);
+		--text-secondary: var(--navy-200);
+		--text-muted: var(--navy-200);
+		--border-default: var(--navy-700);
+		--border-strong: var(--navy-500);
+
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--navy-950) 48%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--navy-50);
+		--action-primary-fg: var(--navy-950);
+		--action-primary-border: var(--navy-50);
+		--action-primary-hover-bg: var(--navy-200);
+		--action-primary-active-bg: var(--navy-100);
+		--action-secondary-bg: var(--navy-900);
+		--action-secondary-fg: var(--navy-50);
+		--action-secondary-border: var(--navy-500);
+		--action-secondary-hover-bg: var(--navy-800);
+		--action-secondary-active-bg: var(--navy-700);
+		--action-link-fg: var(--navy-200);
+		--action-link-hover-fg: var(--navy-50);
+		--action-link-active-fg: var(--navy-200);
+		--control-disabled-bg: var(--navy-800);
+		--control-disabled-fg: var(--navy-200);
+		--control-disabled-border: var(--navy-700);
+		--focus-ring: var(--navy-200);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--text-on-surface-1);
+		--field-border: var(--navy-500);
+		--field-hover-border: var(--navy-50);
+		--field-placeholder: var(--navy-200);
+		--field-readonly-bg: var(--surface-2);
+		--field-invalid-border: var(--navy-50);
+		--field-error-fg: var(--navy-50);
+
+		/* @token-group Feedback / Role */
+		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
+		--feedback-info-bg: var(--blue-950);
+		--feedback-info-fg: var(--blue-200);
+		--feedback-info-border: var(--blue-200);
+		--feedback-success-bg: var(--green-950);
+		--feedback-success-fg: var(--green-200);
+		--feedback-success-border: var(--green-200);
+		--feedback-warning-bg: var(--amber-950);
+		--feedback-warning-fg: var(--amber-200);
+		--feedback-warning-border: var(--amber-200);
+		--feedback-error-bg: var(--red-950);
+		--feedback-error-fg: var(--red-200);
+		--feedback-error-border: var(--red-200);
+		--feedback-status-bg: var(--surface-2);
+		--feedback-status-fg: var(--text-on-surface-2);
+		--feedback-status-border: var(--border-strong);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--text-on-surface-3);
+		--feedback-toast-border: var(--border-on-surface-3);
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Surfaces / Demonstration */
+		--surface-demo-incorrect-fg: var(--navy-700);
+	}
+
+	[data-edge="none"] {
+		/* @token-group Geometry / Panel context */
+		--panel-edge-width: var(--border-width);
+		--panel-edge-color: transparent;
+	}
+
+	[data-edge="subtle"] {
+		/* @token-group Geometry / Panel context */
+		--panel-edge-width: var(--border-width);
+		--panel-edge-color: var(--border-default);
+	}
+
+	[data-edge="strong"] {
+		/* @token-group Geometry / Panel context */
+		--panel-edge-width: var(--border-width-emphasis);
+		--panel-edge-color: var(--border-strong);
+	}
+
+	[data-corner="square"] {
+		/* @token-group Geometry / Panel context */
+		--panel-radius: var(--radius-panel-square);
+	}
+
+	[data-corner="small"] {
+		/* @token-group Geometry / Panel context */
+		--panel-radius: var(--radius-panel);
+	}
+
+	[data-corner="rounded"] {
+		/* @token-group Geometry / Panel context */
+		--panel-radius: var(--radius-panel-rounded);
+	}
+
+	[data-corner="soft"] {
+		/* @token-group Geometry / Panel context */
+		--panel-radius: var(--radius-panel-soft);
+	}
+
+	[data-elevation="flat"] {
+		/* @token-group Geometry / Panel context */
+		--panel-shadow: var(--elevation-flat);
+	}
+
+	[data-elevation="raised"] {
+		/* @token-group Geometry / Panel context */
+		--panel-shadow: var(--elevation-raised);
+	}
+
+	[data-elevation="overlay"] {
+		/* @token-group Geometry / Panel context */
+		--panel-shadow: var(--elevation-overlay);
+	}
+
+	[data-feedback-tone="info"] {
+		/* @token-group Feedback / Intent context */
+		--feedback-bg: var(--feedback-info-bg);
+		--feedback-fg: var(--feedback-info-fg);
+		--feedback-border: var(--feedback-info-border);
+		--feedback-rule-width: var(--border-width);
+		--feedback-rule-style: solid;
+	}
+
+	[data-feedback-tone="success"] {
+		/* @token-group Feedback / Intent context */
+		--feedback-bg: var(--feedback-success-bg);
+		--feedback-fg: var(--feedback-success-fg);
+		--feedback-border: var(--feedback-success-border);
+		--feedback-rule-width: var(--border-width);
+		--feedback-rule-style: solid;
+	}
+
+	[data-feedback-tone="warning"] {
+		/* @token-group Feedback / Intent context */
+		--feedback-bg: var(--feedback-warning-bg);
+		--feedback-fg: var(--feedback-warning-fg);
+		--feedback-border: var(--feedback-warning-border);
+		--feedback-rule-width: var(--border-width);
+		--feedback-rule-style: dashed;
+	}
+
+	[data-feedback-tone="error"] {
+		/* @token-group Feedback / Intent context */
+		--feedback-bg: var(--feedback-error-bg);
+		--feedback-fg: var(--feedback-error-fg);
+		--feedback-border: var(--feedback-error-border);
+		--feedback-rule-width: var(--border-width-emphasis);
+		--feedback-rule-style: solid;
+	}
+
+	/** Explicit comfortable context restores defaults inside a compact container. */
+	[data-density="comfortable"] {
+		/* @token-group Spacing / Role */
+		--space-inline: var(--space-2);
+		--space-control-x: var(--space-4);
+		--space-control-y: var(--space-2);
+		--space-cell-x: var(--space-4);
+		--space-cell-y: var(--space-3);
+		--space-stack: var(--space-4);
+		--space-group: var(--space-6);
+		--panel-padding: var(--space-6);
+		--space-section: var(--space-12);
+		--space-page: var(--space-6);
+		/* @token-group Forms / Layout */
+		--form-field-gap: var(--space-stack);
+		--form-section-gap: var(--space-group);
+		/* @token-group Hierarchy / Role */
+		--hierarchy-group-gap: var(--space-group);
+		--hierarchy-section-gap: var(--space-section);
+		--hierarchy-item-gap: var(--space-inline);
+		/* @token-group Geometry / Role */
+		--control-min-block: 2.75rem;
+	}
+
+	[data-density="compact"] {
+		/* @token-group Spacing / Role */
+		--space-inline: var(--space-1);
+		--space-control-x: var(--space-3);
+		--space-control-y: var(--space-1-5);
+		--space-cell-x: var(--space-3);
+		--space-cell-y: var(--space-2);
+		--space-stack: var(--space-3);
+		--space-group: var(--space-4);
+		--panel-padding: var(--space-4);
+		--space-section: var(--space-8);
+		--space-page: var(--space-4);
+		/* @token-group Forms / Layout */
+		--form-field-gap: var(--space-stack);
+		--form-section-gap: var(--space-group);
+		/* @token-group Hierarchy / Role */
+		--hierarchy-group-gap: var(--space-group);
+		--hierarchy-section-gap: var(--space-section);
+		--hierarchy-item-gap: var(--space-inline);
+		/* @token-group Geometry / Role */
+		--control-min-block: 2.5rem;
+	}
+}

@@ -1,0 +1,171 @@
+@layer components {
+	.geometry-table-scroll {
+		position: relative;
+		overflow-x: auto;
+		padding: var(--space-1);
+	}
+	.geometry-comparison {
+		inline-size: 100%;
+		min-inline-size: 48rem;
+		table-layout: fixed;
+		border-collapse: collapse;
+	}
+	.geometry-comparison th,
+	.geometry-comparison td {
+		padding: var(--space-cell-y) var(--space-cell-x);
+		text-align: start;
+		vertical-align: middle;
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+	.geometry-comparison th {
+		font-size: var(--text-xs);
+		font-family: var(--font-ui);
+		font-weight: var(--weight-ui);
+	}
+	.geometry-comparison th:first-child {
+		inline-size: 20%;
+	}
+	.geometry-treatment-description {
+		margin-block-start: var(--space-inline);
+		font-weight: var(--weight-regular);
+		color: var(--text-secondary);
+	}
+	.geometry-stage {
+		min-inline-size: 0;
+		display: grid;
+		align-content: start;
+		gap: var(--space-group);
+		background: var(--surface-background);
+		color: var(--surface-foreground);
+		padding: var(--space-group);
+		border: var(--border-width) solid var(--surface-border);
+	}
+	.geometry-stage[data-theme="light"] {
+		color-scheme: light;
+	}
+	.geometry-stage[data-theme="dark"] {
+		color-scheme: dark;
+	}
+	.geometry-card {
+		display: grid;
+		gap: var(--space-stack);
+		min-inline-size: 0;
+		padding: var(--panel-padding);
+		background: var(--surface-background);
+		color: var(--surface-foreground);
+		border: var(--panel-edge-width) solid var(--panel-edge-color);
+		border-radius: var(--panel-radius);
+		box-shadow: var(--panel-shadow);
+	}
+	.geometry-card header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-inline);
+		align-items: center;
+		justify-content: space-between;
+	}
+	.geometry-card p {
+		font-size: var(--text-sm);
+		color: var(--surface-secondary);
+	}
+	.geometry-card footer {
+		font-size: var(--text-xs);
+		color: var(--surface-secondary);
+	}
+	.geometry-badge {
+		padding: var(--space-1) var(--space-2);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-badge);
+		font-family: var(--font-ui);
+		font-size: var(--text-xs);
+	}
+	.geometry-theme-label {
+		font-family: var(--font-ui);
+		font-size: var(--text-xs);
+		font-weight: var(--weight-ui);
+		text-transform: capitalize;
+	}
+	.geometry-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-stack);
+		align-items: end;
+	}
+	.geometry-controls select {
+		min-block-size: var(--control-min-block);
+	}
+	.geometry-playground-pair,
+	.geometry-nested-pair,
+	.geometry-guidelines {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: var(--space-group);
+	}
+	.geometry-radius-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-group);
+		align-items: center;
+		padding-block: var(--space-stack);
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+	.geometry-radius-preview {
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-1);
+		color: var(--text-on-surface-1);
+		text-align: center;
+		font-size: var(--text-sm);
+	}
+	.geometry-nested-pair > article {
+		display: grid;
+		gap: var(--space-stack);
+		align-content: start;
+	}
+	.geometry-nested-pair h3 {
+		font-size: var(--text-md);
+	}
+	.geometry-nested-outer {
+		padding: var(--geometry-inset);
+		border: var(--border-width) solid var(--border-strong);
+		border-radius: var(--radius-nested-outer);
+		background: var(--surface-2);
+		color: var(--text-on-surface-2);
+	}
+	.geometry-nested-inner {
+		padding: var(--panel-padding);
+		border-radius: var(--radius-nested-inner);
+		background: var(--surface-1);
+		color: var(--text-on-surface-1);
+		font-size: var(--text-sm);
+	}
+	.geometry-nested-repeated {
+		border-radius: var(--radius-nested-outer);
+	}
+	.geometry-guidelines .panel {
+		display: grid;
+		gap: var(--space-stack);
+		align-content: start;
+	}
+	.geometry-guidelines p {
+		color: var(--text-secondary);
+		font-size: var(--text-sm);
+	}
+	.geometry-token-list {
+		display: grid;
+		gap: var(--space-stack);
+	}
+	.geometry-token-list > div {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-stack);
+		padding-block: var(--space-inline);
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+}
+@media (max-width: 40rem) {
+	.geometry-radius-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

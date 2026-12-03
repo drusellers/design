@@ -1,0 +1,19 @@
+@layer components {
+	.action-bar-example-form {
+		display: grid;
+		gap: var(--space-stack);
+	}
+	.action-bar {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-inline);
+		min-inline-size: 0;
+	}
+	.action-bar[data-align="end"] {
+		justify-content: flex-end;
+	}
+}

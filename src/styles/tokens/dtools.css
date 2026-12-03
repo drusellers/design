@@ -1,0 +1,110 @@
+@layer contexts {
+	/** Forest-green theme adapted from dtools' dask UI. */
+	[data-theme="dtools"] {
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--dtools-bg);
+		--surface-1: var(--dtools-card);
+		--surface-2: var(--dtools-selected);
+		--surface-3: color-mix(
+			in oklab,
+			var(--dtools-border) 80%,
+			var(--dtools-card)
+		);
+		--text-on-surface-0: var(--dtools-text);
+		--text-on-surface-1: var(--dtools-text);
+		--text-on-surface-2: var(--dtools-text);
+		--text-on-surface-3: var(--dtools-text);
+		--text-secondary-on-surface-0: var(--dtools-muted);
+		--text-secondary-on-surface-1: var(--dtools-muted);
+		--text-secondary-on-surface-2: var(--dtools-muted);
+		--text-secondary-on-surface-3: var(--dtools-muted);
+		--border-on-surface-0: var(--dtools-border);
+		--border-on-surface-1: var(--dtools-border);
+		--border-on-surface-2: var(--dtools-muted);
+		--border-on-surface-3: var(--dtools-muted);
+		--text-primary: var(--dtools-text);
+		--text-secondary: var(--dtools-muted);
+		--text-muted: var(--dtools-muted);
+		--border-default: var(--dtools-border);
+		--border-strong: var(--dtools-muted);
+
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--dtools-bg) 48%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--dtools-action);
+		--action-primary-fg: var(--dtools-bg);
+		--action-primary-border: var(--dtools-action);
+		--action-primary-hover-bg: var(--dtools-action-hover);
+		--action-primary-active-bg: var(--dtools-text);
+		--action-secondary-bg: var(--dtools-card);
+		--action-secondary-fg: var(--dtools-text);
+		--action-secondary-border: var(--dtools-muted);
+		--action-secondary-hover-bg: var(--dtools-selected);
+		--action-secondary-active-bg: var(--dtools-border);
+		--action-link-fg: var(--dtools-action-hover);
+		--action-link-hover-fg: var(--dtools-text);
+		--action-link-active-fg: var(--dtools-action-hover);
+		--control-disabled-bg: var(--dtools-selected);
+		--control-disabled-fg: var(--dtools-muted);
+		--control-disabled-border: var(--dtools-border);
+		--focus-ring: var(--dtools-action-hover);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--text-on-surface-1);
+		--field-border: var(--dtools-muted);
+		--field-hover-border: var(--dtools-text);
+		--field-placeholder: var(--dtools-muted);
+		--field-readonly-bg: var(--surface-2);
+		--field-invalid-border: var(--dtools-error);
+		--field-error-fg: var(--dtools-error);
+
+		/* @token-group Feedback / Role */
+		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
+		--feedback-info-bg: var(--blue-950);
+		--feedback-info-fg: var(--blue-200);
+		--feedback-info-border: var(--blue-200);
+		--feedback-success-bg: var(--dtools-selected);
+		--feedback-success-fg: var(--dtools-action-hover);
+		--feedback-success-border: var(--dtools-action-hover);
+		--feedback-warning-bg: var(--amber-950);
+		--feedback-warning-fg: var(--amber-200);
+		--feedback-warning-border: var(--amber-200);
+		--feedback-error-bg: var(--red-950);
+		--feedback-error-fg: var(--dtools-error);
+		--feedback-error-border: var(--dtools-error);
+		--feedback-status-bg: var(--surface-2);
+		--feedback-status-fg: var(--text-on-surface-2);
+		--feedback-status-border: var(--border-strong);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--text-on-surface-3);
+		--feedback-toast-border: var(--border-on-surface-3);
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Surfaces / Demonstration */
+		--surface-demo-incorrect-fg: var(--dtools-border);
+	}
+}

@@ -1,0 +1,93 @@
+@layer components {
+	.navigation-table-scroll {
+		position: relative;
+		overflow-x: auto;
+		min-inline-size: 0;
+		padding: var(--space-1);
+	}
+	.navigation-table {
+		inline-size: 100%;
+		min-inline-size: 44rem;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+	}
+	.navigation-table :is(th, td) {
+		text-align: start;
+		vertical-align: top;
+		padding: var(--space-cell-y) var(--space-cell-x);
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+	.navigation-table thead {
+		background: var(--surface-2);
+		color: var(--text-on-surface-2);
+	}
+	.navigation-actions,
+	.navigation-contents ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-stack);
+		align-items: center;
+	}
+	.navigation-contents ul {
+		padding: 0;
+		margin: 0;
+		list-style: none;
+		font-size: var(--text-sm);
+	}
+	.navigation-rules {
+		display: grid;
+		gap: var(--space-stack);
+		padding-inline-start: var(--space-group);
+		list-style: disc;
+		margin: 0;
+	}
+	.navigation-example {
+		display: grid;
+		gap: var(--space-stack);
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--border-default);
+		min-inline-size: 0;
+	}
+	.navigation-example .breadcrumbs {
+		margin: 0;
+	}
+	.navigation-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-group);
+		margin: 0;
+	}
+	.navigation-facts dt {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+	.navigation-facts dd {
+		margin: 0;
+	}
+	.transition-example {
+		max-inline-size: var(--content-reading);
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-background);
+		color: var(--surface-foreground);
+	}
+	.transition-example > div,
+	.transition-example > section {
+		display: grid;
+		gap: var(--space-stack);
+		justify-items: start;
+	}
+	.transition-example .control-field {
+		inline-size: 100%;
+	}
+	.transition-example [hidden] {
+		display: none;
+	}
+	.navigation-adjacent {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-stack);
+		margin-block-start: var(--space-group);
+	}
+}

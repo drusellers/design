@@ -1,0 +1,162 @@
+@layer components {
+	.forms-exploration {
+		container: settings-exploration / inline-size;
+		display: grid;
+		gap: var(--space-group);
+	}
+	.forms-demo-toolbar {
+		display: flex;
+		align-items: end;
+		flex-wrap: wrap;
+		gap: var(--space-stack);
+	}
+	.forms-demo-toolbar p {
+		font-size: var(--text-sm);
+	}
+	.forms-demo-toolbar select {
+		min-block-size: var(--control-min-block);
+	}
+	.forms-composition {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-section);
+		align-items: start;
+	}
+	.settings-form {
+		display: grid;
+		gap: var(--form-section-gap);
+		inline-size: 100%;
+		max-inline-size: var(--content-form);
+		min-inline-size: 0;
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-panel);
+		background: var(--surface-background);
+		color: var(--surface-foreground);
+	}
+	.forms-header {
+		display: grid;
+		gap: var(--space-stack);
+	}
+	.forms-secondary,
+	.forms-group-description {
+		font-size: var(--text-sm);
+		color: var(--surface-secondary);
+	}
+	.forms-group {
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.forms-group legend {
+		inline-size: 100%;
+		padding: 0;
+		font-family: var(--font-heading);
+		font-weight: var(--weight-heading);
+		font-size: var(--text-lg);
+		line-height: var(--text-lg--line-height);
+	}
+	.forms-group-description {
+		margin-block: var(--space-inline) var(--form-field-gap);
+	}
+	.forms-fields {
+		display: grid;
+		gap: var(--form-field-gap);
+	}
+	.forms-group + .forms-group legend {
+		padding-block-start: var(--form-section-gap);
+		border-block-start: var(--border-width) solid var(--surface-border);
+	}
+	.forms-footer {
+		display: grid;
+		gap: var(--space-stack);
+		border-block-start: var(--border-width) solid var(--surface-border);
+		padding-block-start: var(--form-section-gap);
+	}
+	.forms-status {
+		font-size: var(--text-sm);
+		color: var(--surface-secondary);
+	}
+	.forms-error-summary {
+		display: grid;
+		gap: var(--space-inline);
+		padding: var(--space-stack);
+		border: var(--border-width-emphasis) solid var(--field-invalid-border);
+		border-radius: var(--radius-control);
+		color: var(--field-error-fg);
+	}
+	.forms-error-summary ul {
+		margin: 0;
+		padding-inline-start: var(--space-group);
+		list-style: disc;
+	}
+	.forms-error-summary p,
+	.forms-error-summary li {
+		font-size: var(--text-sm);
+	}
+	.forms-error-summary li + li {
+		margin-block-start: var(--space-inline);
+	}
+	.forms-error-summary:focus {
+		outline: var(--focus-width) solid var(--focus-ring);
+		outline-offset: var(--focus-offset);
+	}
+	.forms-annotations {
+		display: grid;
+		gap: var(--space-group);
+		min-inline-size: 0;
+	}
+	.forms-annotations section {
+		display: grid;
+		gap: var(--space-inline);
+		padding-inline-start: var(--space-stack);
+		border-inline-start: var(--border-width) solid var(--border-default);
+	}
+	.forms-annotations section > p:last-child {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+	.forms-principles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: var(--space-group);
+	}
+	.forms-principles .panel {
+		display: grid;
+		align-content: start;
+		gap: var(--space-stack);
+	}
+	.forms-principles p {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+	.forms-state-list {
+		display: grid;
+	}
+	.forms-state-list article {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: var(--space-group);
+		padding-block: var(--space-group);
+		border-block-start: var(--border-width) solid var(--border-default);
+	}
+	.forms-state-list article > div {
+		display: grid;
+		gap: var(--space-inline);
+	}
+	.forms-state-list p {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+}
+@container settings-exploration (min-width: 60rem) {
+	.forms-composition {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	}
+}
+@media (max-width: 40rem) {
+	.forms-state-list article {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

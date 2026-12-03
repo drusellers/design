@@ -1,0 +1,89 @@
+@layer components {
+	.selection-table-scroll {
+		position: relative;
+		min-inline-size: 0;
+		overflow-x: auto;
+		padding: var(--space-1);
+	}
+	.selection-comparison,
+	.selection-state-table {
+		inline-size: 100%;
+		min-inline-size: 48rem;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+	}
+	.selection-comparison :is(th, td),
+	.selection-state-table :is(th, td) {
+		text-align: start;
+		vertical-align: top;
+		padding: var(--space-cell-y) var(--space-cell-x);
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+	.selection-comparison tbody th {
+		min-inline-size: 7rem;
+	}
+	.selection-comparison thead,
+	.selection-state-table thead {
+		background: var(--surface-2);
+		color: var(--text-on-surface-2);
+	}
+	.selection-state-table td {
+		min-inline-size: 11rem;
+	}
+	.selection-form,
+	.selection-switch-demo {
+		display: grid;
+		gap: var(--form-section-gap);
+		inline-size: 100%;
+		min-inline-size: 0;
+		max-inline-size: var(--content-form);
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--border-default);
+		background: var(--surface-1);
+		color: var(--text-on-surface-1);
+	}
+	.selection-form [hidden] {
+		display: none;
+	}
+	.selection-form > button {
+		justify-self: start;
+	}
+	.selection-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-stack);
+	}
+	.selection-saved {
+		font-size: var(--text-sm);
+	}
+	.selection-error-summary {
+		display: grid;
+		gap: var(--space-inline);
+		border: var(--border-width-emphasis) solid var(--field-invalid-border);
+		padding: var(--space-stack);
+	}
+	.selection-error-summary ul,
+	.selection-rules {
+		list-style: disc;
+		margin: 0;
+		padding-inline-start: var(--space-group);
+	}
+	.selection-rules {
+		display: grid;
+		gap: var(--space-stack);
+	}
+	.selection-projects {
+		list-style: disc;
+		margin: 0;
+		padding-inline-start: var(--space-group);
+	}
+	.selection-projects li {
+		padding-block: var(--space-inline);
+	}
+	.selection-projects span {
+		display: block;
+		color: var(--text-secondary);
+		font-size: var(--text-sm);
+	}
+}

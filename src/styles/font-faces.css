@@ -1,0 +1,134 @@
+/* Page-local, self-hosted Latin regular faces. The workbench roles are unchanged. */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/eb-garamond/latin-400.css";
+@import "@fontsource/libre-baskerville/latin-400.css";
+@import "@fontsource/bodoni-moda/latin-400.css";
+@import "@fontsource/roboto-slab/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/caveat/latin-400.css";
+@import "@fontsource/bebas-neue/latin-400.css";
+@layer components {
+	.font-style-jumps {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-stack);
+	}
+	.font-reference-controls {
+		max-inline-size: var(--content-reading);
+	}
+	.font-comparison {
+		inline-size: 100%;
+		table-layout: fixed;
+		border-collapse: collapse;
+	}
+	.font-comparison th,
+	.font-comparison td {
+		padding: var(--space-cell-y) var(--space-cell-x);
+		text-align: start;
+		vertical-align: middle;
+		border-block-end: var(--border-width) solid var(--border-default);
+		overflow-wrap: anywhere;
+	}
+	.font-comparison th {
+		font-family: var(--font-ui);
+		font-size: var(--text-xs);
+		font-weight: var(--weight-ui);
+	}
+	.font-comparison th:first-child {
+		inline-size: 26%;
+	}
+	.font-comparison thead th {
+		color: var(--text-secondary);
+	}
+	.font-comparison-name,
+	.font-comparison-style {
+		display: block;
+	}
+	.font-comparison-style {
+		margin-block-start: var(--space-1);
+		font-weight: var(--weight-regular);
+		color: var(--text-secondary);
+	}
+	.font-comparison-sample {
+		font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+		line-height: var(--text-4xl--line-height);
+		font-weight: var(--weight-regular);
+		font-synthesis: none;
+	}
+	.font-style-group {
+		display: grid;
+		gap: var(--space-group);
+		margin-block-start: var(--space-section);
+	}
+	.font-style-group > header {
+		display: grid;
+		gap: var(--space-stack);
+		max-inline-size: var(--content-reading);
+	}
+	.font-face-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+		gap: var(--space-group);
+	}
+	.font-face-card {
+		min-inline-size: 0;
+		display: grid;
+		align-content: start;
+		gap: var(--space-group);
+		padding: var(--panel-padding);
+		background: var(--surface-1);
+		color: var(--text-on-surface-1);
+		border: var(--border-width) solid var(--border-default);
+	}
+	.font-face-card header {
+		display: grid;
+		gap: var(--space-inline);
+	}
+	.font-face-card h3 {
+		font-size: var(--text-2xl);
+	}
+	.font-face-preview {
+		display: grid;
+		gap: var(--space-stack);
+		font-weight: var(--weight-regular);
+		font-synthesis: none;
+		overflow-wrap: anywhere;
+	}
+	.font-face-sentence {
+		font-size: var(--text-4xl);
+		line-height: var(--text-4xl--line-height);
+	}
+	.font-face-glyphs {
+		font-size: var(--text-xl);
+		line-height: var(--text-xl--line-height);
+	}
+	.font-face-card dl {
+		display: grid;
+		gap: var(--space-inline);
+		margin: 0;
+		font-size: var(--text-sm);
+	}
+	.font-face-card dt {
+		font-family: var(--font-ui);
+		font-weight: var(--weight-ui);
+	}
+	.font-face-card dd {
+		margin: 0;
+		color: var(--text-secondary);
+	}
+	.font-face-card dd + dt {
+		margin-block-start: var(--space-inline);
+	}
+	.font-face-card footer {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--space-inline);
+		font-size: var(--text-xs);
+		color: var(--text-secondary);
+		border-block-start: var(--border-width) solid var(--border-default);
+		padding-block-start: var(--space-stack);
+	}
+}

@@ -1,0 +1,53 @@
+{
+	"name": "@acm/design",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite --port 3000",
+		"build": "vite build",
+		"preview": "vite preview",
+		"deploy": "npm run build && wrangler deploy",
+		"cf-typegen": "wrangler types",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"test:a11y": "playwright test e2e/accessibility.spec.ts e2e/accessibility-audit.spec.ts",
+		"check": "biome check . && npm run typecheck && npm test",
+		"format": "biome check --write ."
+	},
+	"dependencies": {
+		"@fontsource/bebas-neue": "^5.3.0",
+		"@fontsource/bodoni-moda": "^5.3.0",
+		"@fontsource/caveat": "^5.3.0",
+		"@fontsource/eb-garamond": "^5.3.0",
+		"@fontsource/ibm-plex-mono": "^5.3.0",
+		"@fontsource/inter": "^5.3.0",
+		"@fontsource/libre-baskerville": "^5.3.0",
+		"@fontsource/outfit": "^5.3.0",
+		"@fontsource/roboto-slab": "^5.3.0",
+		"@fontsource/source-sans-3": "^5.3.1",
+		"@tanstack/react-router": "^1.170.45",
+		"@tanstack/react-start": "^1.169.3",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.0",
+		"@biomejs/biome": "^2.5.15",
+		"@cloudflare/vite-plugin": "^1.70.2",
+		"@playwright/test": "^1.64.1",
+		"@tailwindcss/vite": "^4.1.0",
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"@vitejs/plugin-react": "^6.0.0",
+		"postcss": "^8.5.0",
+		"postcss-value-parser": "^4.2.0",
+		"tailwindcss": "^4.1.0",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.4",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.170.0"
+	}
+}

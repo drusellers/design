@@ -1,0 +1,66 @@
+@layer components {
+	.accessibility-table-scroll {
+		position: relative;
+		min-inline-size: 0;
+		overflow-x: auto;
+		padding: var(--space-1);
+	}
+	.accessibility-table {
+		inline-size: 100%;
+		min-inline-size: 44rem;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+	}
+	.accessibility-table :is(th, td) {
+		padding: var(--space-cell-y) var(--space-cell-x);
+		text-align: start;
+		vertical-align: top;
+		border-block-end: var(--border-width) solid var(--border-default);
+	}
+	.accessibility-table thead {
+		background: var(--surface-2);
+		color: var(--text-on-surface-2);
+	}
+	.accessibility-demo {
+		display: grid;
+		gap: var(--space-group);
+		max-inline-size: var(--content-reading);
+		padding: var(--panel-padding);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-1);
+		color: var(--text-on-surface-1);
+	}
+	.accessibility-actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--space-stack);
+	}
+	.accessibility-demo [hidden] {
+		display: none;
+	}
+	.accessibility-demo h3 {
+		margin-block-end: var(--space-stack);
+	}
+	.accessibility-preferences {
+		display: grid;
+		gap: var(--space-stack);
+		margin: 0;
+		font-size: var(--text-sm);
+	}
+	.accessibility-preferences dt {
+		font-family: var(--font-ui);
+		font-weight: var(--weight-ui);
+	}
+	.accessibility-preferences dd {
+		margin: 0;
+		color: var(--text-secondary);
+	}
+	.accessibility-checklist {
+		list-style: disc;
+		display: grid;
+		gap: var(--space-stack);
+		margin: 0;
+		padding-inline-start: var(--space-group);
+	}
+}

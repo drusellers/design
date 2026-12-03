@@ -1,0 +1,20 @@
+@layer components {
+	.container-reading,
+	.container-page,
+	.container-screen {
+		box-sizing: border-box;
+		inline-size: 100%;
+		margin-inline: auto;
+		min-inline-size: 0;
+	}
+	.container-reading {
+		max-inline-size: var(--content-reading);
+	}
+	.container-page {
+		max-inline-size: var(--content-page);
+		padding-inline: var(--space-page);
+	}
+	.container-screen {
+		max-inline-size: var(--content-screen);
+	}
+}

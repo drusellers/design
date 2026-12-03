@@ -1,0 +1,290 @@
+/* Solarized-inspired, not a strict port. Reference colors retain their canonical values;
+   UI derivatives improve contrast. Each theme re-establishes the whole semantic contract
+   so neutral comparison specimens can still establish their own independent context. */
+@layer contexts {
+	[data-theme="solarized-light"] {
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--solarized-base3);
+		--surface-1: color-mix(
+			in oklab,
+			var(--solarized-base3) 60%,
+			var(--neutral-0)
+		);
+		--surface-2: var(--solarized-base2);
+		--surface-3: color-mix(
+			in oklab,
+			var(--solarized-base2) 94%,
+			var(--solarized-base1)
+		);
+		--text-on-surface-0: var(--solarized-base02);
+		--text-on-surface-1: var(--solarized-base02);
+		--text-on-surface-2: var(--solarized-base02);
+		--text-on-surface-3: var(--solarized-base02);
+		--text-secondary-on-surface-0: var(--solarized-muted-ink);
+		--text-secondary-on-surface-1: var(--solarized-muted-ink);
+		--text-secondary-on-surface-2: var(--solarized-muted-ink);
+		--text-secondary-on-surface-3: var(--solarized-muted-ink);
+		--border-on-surface-0: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--border-on-surface-1: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--border-on-surface-2: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--border-on-surface-3: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--text-primary: var(--solarized-base02);
+		--text-secondary: var(--solarized-muted-ink);
+		--text-muted: var(--solarized-muted-ink);
+		--border-default: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--border-strong: var(--solarized-muted-ink);
+
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--solarized-base03) 18%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--solarized-blue-ink);
+		--action-primary-fg: var(--solarized-base3);
+		--action-primary-border: var(--solarized-blue-ink);
+		--action-primary-hover-bg: var(--solarized-blue-deep);
+		--action-primary-active-bg: var(--solarized-blue-pressed);
+		--action-secondary-bg: var(--surface-1);
+		--action-secondary-fg: var(--solarized-blue-ink);
+		--action-secondary-border: var(--solarized-muted-ink);
+		--action-secondary-hover-bg: var(--surface-2);
+		--action-secondary-active-bg: var(--surface-3);
+		--action-link-fg: var(--solarized-blue-ink);
+		--action-link-hover-fg: var(--solarized-blue-deep);
+		--action-link-active-fg: var(--solarized-blue-pressed);
+		--control-disabled-bg: var(--surface-2);
+		--control-disabled-fg: var(--solarized-muted-ink);
+		--control-disabled-border: color-mix(
+			in oklab,
+			var(--solarized-base2) 70%,
+			var(--solarized-base1)
+		);
+		--focus-ring: var(--solarized-orange-ink);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--solarized-base02);
+		--field-border: var(--solarized-muted-ink);
+		--field-hover-border: var(--solarized-blue-ink);
+		--field-placeholder: var(--solarized-muted-ink);
+		--field-readonly-bg: var(--surface-2);
+		--field-invalid-border: var(--solarized-red-ink);
+		--field-error-fg: var(--solarized-red-ink);
+
+		/* @token-group Feedback / Role */
+		--feedback-info-bg: color-mix(
+			in oklab,
+			var(--solarized-base3) 90%,
+			var(--solarized-blue)
+		);
+		--feedback-info-fg: var(--solarized-blue-ink);
+		--feedback-info-border: var(--solarized-blue-ink);
+		--feedback-success-bg: color-mix(
+			in oklab,
+			var(--solarized-base3) 90%,
+			var(--solarized-green)
+		);
+		--feedback-success-fg: var(--solarized-green-ink);
+		--feedback-success-border: var(--solarized-green-ink);
+		--feedback-warning-bg: color-mix(
+			in oklab,
+			var(--solarized-base3) 90%,
+			var(--solarized-yellow)
+		);
+		--feedback-warning-fg: var(--solarized-yellow-ink);
+		--feedback-warning-border: var(--solarized-yellow-ink);
+		--feedback-error-bg: color-mix(
+			in oklab,
+			var(--solarized-base3) 90%,
+			var(--solarized-red)
+		);
+		--feedback-error-fg: var(--solarized-red-ink);
+		--feedback-error-border: var(--solarized-red-ink);
+		--feedback-status-bg: color-mix(
+			in oklab,
+			var(--solarized-base3) 90%,
+			var(--solarized-violet)
+		);
+		--feedback-status-fg: var(--solarized-base02);
+		--feedback-status-border: var(--solarized-muted-ink);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--solarized-base02);
+		--feedback-toast-border: var(--solarized-muted-ink);
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Surfaces / Demonstration */
+		--surface-demo-incorrect-fg: var(--solarized-base2);
+	}
+
+	[data-theme="solarized-dark"] {
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--solarized-base03);
+		--surface-1: var(--solarized-base02);
+		--surface-2: color-mix(
+			in oklab,
+			var(--solarized-base02) 88%,
+			var(--solarized-base01)
+		);
+		--surface-3: color-mix(
+			in oklab,
+			var(--solarized-base02) 75%,
+			var(--solarized-base01)
+		);
+		--text-on-surface-0: var(--solarized-base2);
+		--text-on-surface-1: var(--solarized-base2);
+		--text-on-surface-2: var(--solarized-base2);
+		--text-on-surface-3: var(--solarized-base2);
+		--text-secondary-on-surface-0: var(--solarized-soft-text);
+		--text-secondary-on-surface-1: var(--solarized-soft-text);
+		--text-secondary-on-surface-2: var(--solarized-soft-text);
+		--text-secondary-on-surface-3: var(--solarized-soft-text);
+		--border-on-surface-0: var(--solarized-base01);
+		--border-on-surface-1: var(--solarized-base01);
+		--border-on-surface-2: var(--solarized-base01);
+		--border-on-surface-3: var(--solarized-base01);
+		--text-primary: var(--solarized-base2);
+		--text-secondary: var(--solarized-soft-text);
+		--text-muted: var(--solarized-soft-text);
+		--border-default: var(--solarized-base01);
+		--border-strong: var(--solarized-base1);
+
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--solarized-base03) 65%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--solarized-blue-bright);
+		--action-primary-fg: var(--solarized-base03);
+		--action-primary-border: var(--solarized-blue-bright);
+		--action-primary-hover-bg: var(--solarized-blue-pale);
+		--action-primary-active-bg: var(--solarized-blue-highlight);
+		--action-secondary-bg: var(--surface-1);
+		--action-secondary-fg: var(--solarized-blue-bright);
+		--action-secondary-border: var(--solarized-base1);
+		--action-secondary-hover-bg: var(--surface-2);
+		--action-secondary-active-bg: var(--surface-3);
+		--action-link-fg: var(--solarized-blue-bright);
+		--action-link-hover-fg: var(--solarized-blue-pale);
+		--action-link-active-fg: var(--solarized-blue-highlight);
+		--control-disabled-bg: var(--surface-2);
+		--control-disabled-fg: var(--solarized-soft-text);
+		--control-disabled-border: var(--solarized-base01);
+		--focus-ring: var(--solarized-yellow-bright);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--solarized-base2);
+		--field-border: var(--solarized-base1);
+		--field-hover-border: var(--solarized-blue-bright);
+		--field-placeholder: var(--solarized-soft-text);
+		--field-readonly-bg: var(--surface-2);
+		--field-invalid-border: var(--solarized-red-bright);
+		--field-error-fg: var(--solarized-red-bright);
+
+		/* @token-group Feedback / Role */
+		--feedback-info-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 88%,
+			var(--solarized-blue)
+		);
+		--feedback-info-fg: var(--solarized-blue-bright);
+		--feedback-info-border: var(--solarized-blue-bright);
+		--feedback-success-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 88%,
+			var(--solarized-green)
+		);
+		--feedback-success-fg: var(--solarized-green-bright);
+		--feedback-success-border: var(--solarized-green-bright);
+		--feedback-warning-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 88%,
+			var(--solarized-yellow)
+		);
+		--feedback-warning-fg: var(--solarized-yellow-bright);
+		--feedback-warning-border: var(--solarized-yellow-bright);
+		--feedback-error-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 88%,
+			var(--solarized-red)
+		);
+		--feedback-error-fg: var(--solarized-red-bright);
+		--feedback-error-border: var(--solarized-red-bright);
+		--feedback-status-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 82%,
+			var(--solarized-violet)
+		);
+		--feedback-status-fg: var(--solarized-base2);
+		--feedback-status-border: var(--solarized-base1);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--solarized-base2);
+		--feedback-toast-border: var(--solarized-base1);
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Surfaces / Demonstration */
+		--surface-demo-incorrect-fg: var(--solarized-base01);
+	}
+}

@@ -1,0 +1,12 @@
+/* The bridge exposes semantic intent, not the temporary palette. */
+@theme inline {
+	--font-reading: var(--font-body);
+	--font-monospace: var(--font-code);
+	--color-page: var(--surface-0);
+	--color-panel: var(--surface-1);
+	--color-ink: var(--text-primary);
+	--color-subtle: var(--text-secondary);
+	--color-line: var(--border-default);
+	--spacing-panel: var(--panel-padding);
+	--spacing-stack: var(--space-stack);
+}

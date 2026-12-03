@@ -1,0 +1,244 @@
+@layer tokens {
+	:root {
+		/* @token-group Typography / Role */
+		--font-heading: var(--font-sans);
+		--weight-heading: var(--weight-semibold);
+		--font-body: var(--font-sans);
+		--weight-body: var(--weight-regular);
+		--font-ui: var(--font-sans);
+		--weight-ui: var(--weight-medium);
+		--font-micro: var(--font-sans);
+		--weight-micro: var(--weight-regular);
+		--font-numeric: var(--font-sans);
+		--weight-numeric: var(--weight-regular);
+		--font-code: var(--font-mono);
+		--weight-code: var(--weight-regular);
+
+		/* @token-group Typography / Rhythm */
+		/** Short headings; compare with reading leading in the typography guide. */
+		--leading-tight: var(--text-xl--line-height);
+		/** Unitless so line spacing scales with the text size. */
+		--leading-reading: var(--text-md--line-height);
+		--paragraph-space-compact: var(--space-2);
+		--paragraph-space-reading: var(--space-6);
+		/** Slightly tighter spacing for large display text. */
+		--tracking-display: var(--text-4xl--letter-spacing);
+		--tracking-reading: var(--text-md--letter-spacing);
+		/** Optional short-label treatment, not a default for paragraphs. */
+		--tracking-label: 0.05em;
+
+		/* @token-group Spacing / Role */
+		--space-inline: var(--space-2);
+		--space-control-x: var(--space-4);
+		--space-control-y: var(--space-2);
+		--space-cell-x: var(--space-4);
+		--space-cell-y: var(--space-3);
+		--space-stack: var(--space-4);
+		--space-group: var(--space-6);
+		--panel-padding: var(--space-6);
+		--space-section: var(--space-12);
+		--space-page: var(--space-6);
+
+		/* @token-group Forms / Layout */
+		--form-field-gap: var(--space-stack);
+		--form-section-gap: var(--space-group);
+		--content-form: var(--measure-reading);
+
+		/* @token-group Hierarchy / Role */
+		--hierarchy-group-gap: var(--space-group);
+		--hierarchy-section-gap: var(--space-section);
+		--hierarchy-item-gap: var(--space-inline);
+		--hierarchy-title-size: var(--text-3xl);
+		--hierarchy-title-leading: var(--text-3xl--line-height);
+		--hierarchy-section-size: var(--text-lg);
+		--hierarchy-support-size: var(--text-sm);
+		--hierarchy-title-weight: var(--weight-heading);
+		--hierarchy-label-weight: var(--weight-ui);
+
+		/* @token-group Geometry / Role */
+		--radius-control: var(--radius-small);
+		--radius-panel: var(--radius-small);
+		--radius-panel-rounded: var(--radius-medium);
+		--radius-panel-soft: var(--radius-large);
+		--radius-badge: var(--radius-pill);
+		--geometry-inset: var(--space-2);
+		--radius-nested-outer: var(--radius-large);
+		/** Approximate concentric corners. Optical adjustment may still be needed. */
+		--radius-nested-inner: max(
+			0px,
+			calc(
+				var(--radius-nested-outer) -
+				var(--geometry-inset) -
+				var(--border-width)
+			)
+		);
+		--control-min-block: 2.75rem;
+		/** Decorative chevron; spacing comes from the current control density. */
+		--select-icon-size: var(--text-md);
+		--border-width: var(--border-width-thin);
+		--border-width-emphasis: var(--border-width-thick);
+		--radius-panel-square: var(--radius-none);
+
+		/* @token-group Selection / Geometry */
+		/** Indicator size is separate from the larger clickable label-row target. */
+		--choice-indicator-size: 1.25rem;
+		--switch-track-inline: 2.75rem;
+		--switch-track-block: 1.5rem;
+		--switch-thumb-size: 1rem;
+		--switch-thumb-inset: 0.125rem;
+
+		/* @token-group Containers / Role */
+		/** Bound the text itself. Nest inside a page and center when appropriate. */
+		--content-reading: var(--measure-reading);
+		/** Outer page box: the maximum includes both page gutters. */
+		--content-page: var(--measure-page);
+		/** No local ceiling. Fill the available parent; never escape its bounds. */
+		--content-screen: none;
+
+		/* @token-group Containers / Diagram */
+		/** Restrained blue-gray teaching tones, independent of app theme and feedback intent. */
+		--container-diagram-screen-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 8%,
+			var(--neutral-0)
+		);
+		--container-diagram-page-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 22%,
+			var(--neutral-0)
+		);
+		--container-diagram-reading-bg: color-mix(
+			in oklab,
+			var(--solarized-base03) 38%,
+			var(--neutral-0)
+		);
+		--container-diagram-screen-border: var(--solarized-base01);
+		--container-diagram-page-border: var(--solarized-base01);
+		--container-diagram-reading-border: var(--solarized-base03);
+		--container-diagram-fg: var(--solarized-base03);
+		/** SVG drawing units, not body text size. Small drawings use the external legend. */
+		--container-diagram-label-size: 56px;
+
+		/* @token-group Surfaces / Role */
+		--surface-0: var(--neutral-50);
+		--surface-1: var(--neutral-0);
+		--surface-2: var(--neutral-100);
+		--surface-3: var(--neutral-200);
+		--text-on-surface-0: var(--neutral-950);
+		--text-on-surface-1: var(--neutral-950);
+		--text-on-surface-2: var(--neutral-950);
+		--text-on-surface-3: var(--neutral-950);
+		--text-secondary-on-surface-0: var(--neutral-700);
+		--text-secondary-on-surface-1: var(--neutral-700);
+		--text-secondary-on-surface-2: var(--neutral-700);
+		--text-secondary-on-surface-3: var(--neutral-700);
+		--border-on-surface-0: var(--neutral-200);
+		--border-on-surface-1: var(--neutral-200);
+		--border-on-surface-2: var(--neutral-200);
+		--border-on-surface-3: var(--neutral-500);
+		--text-primary: var(--neutral-950);
+		--text-secondary: var(--neutral-700);
+		--text-muted: var(--neutral-500);
+		--border-default: var(--neutral-200);
+		--border-strong: var(--neutral-500);
+
+		/* @token-group Surfaces / Demonstration */
+		/** Fixed across themes so the perception example changes only its surroundings. */
+		--surface-demo-gray: var(--neutral-500);
+		/** Deliberately unsuitable text for the labeled contrast demonstration. */
+		--surface-demo-incorrect-fg: var(--neutral-200);
+		/** Opaque white versus the same white at 8% opacity. Not theme mappings. */
+		--surface-demo-opaque: var(--neutral-0);
+		--surface-demo-translucent: color-mix(
+			in srgb,
+			var(--neutral-0) 8%,
+			transparent
+		);
+		/* @token-group Elevation / Role */
+		/** Visual separation only. These shadows do not change stacking order. */
+		--elevation-flat: none;
+		--elevation-shadow-color: color-mix(
+			in srgb,
+			var(--neutral-950) 18%,
+			transparent
+		);
+		--elevation-raised: var(--shadow-raised-shape) var(--elevation-shadow-color);
+		--elevation-overlay: var(--shadow-overlay-shape)
+			var(--elevation-shadow-color);
+		--shadow-surface-overlay: var(--elevation-overlay);
+
+		/* @token-group Actions / Role */
+		--action-primary-bg: var(--neutral-950);
+		--action-primary-fg: var(--neutral-0);
+		--action-primary-border: var(--neutral-950);
+		--action-primary-hover-bg: var(--neutral-700);
+		--action-primary-active-bg: var(--neutral-800);
+		--action-secondary-bg: var(--neutral-0);
+		--action-secondary-fg: var(--neutral-950);
+		--action-secondary-border: var(--neutral-500);
+		--action-secondary-hover-bg: var(--neutral-100);
+		--action-secondary-active-bg: var(--neutral-200);
+		--action-link-fg: var(--neutral-700);
+		--action-link-hover-fg: var(--neutral-950);
+		--action-link-active-fg: var(--neutral-700);
+		--control-disabled-bg: var(--neutral-100);
+		--control-disabled-fg: var(--neutral-700);
+		--control-disabled-border: var(--neutral-200);
+		--focus-ring: var(--neutral-700);
+		--focus-width: 2px;
+		--focus-offset: 3px;
+
+		/* @token-group Controls / Field */
+		--field-bg: var(--surface-1);
+		--field-fg: var(--text-on-surface-1);
+		--field-border: var(--neutral-500);
+		--field-hover-border: var(--neutral-950);
+		--field-placeholder: var(--neutral-700);
+		--field-readonly-bg: var(--surface-2);
+		/** Invalid remains neutral for now. Explicit error text supplies the meaning. */
+		--field-invalid-border: var(--neutral-950);
+		--field-error-fg: var(--neutral-950);
+
+		/* @token-group Feedback / Role */
+		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
+		--feedback-info-bg: var(--blue-50);
+		--feedback-info-fg: var(--blue-800);
+		--feedback-info-border: var(--blue-800);
+		--feedback-success-bg: var(--green-50);
+		--feedback-success-fg: var(--green-800);
+		--feedback-success-border: var(--green-800);
+		--feedback-warning-bg: var(--amber-50);
+		--feedback-warning-fg: var(--amber-800);
+		--feedback-warning-border: var(--amber-800);
+		--feedback-error-bg: var(--red-50);
+		--feedback-error-fg: var(--red-800);
+		--feedback-error-border: var(--red-800);
+		--feedback-status-bg: var(--surface-2);
+		--feedback-status-fg: var(--text-on-surface-2);
+		--feedback-status-border: var(--border-strong);
+		--feedback-toast-bg: var(--surface-3);
+		--feedback-toast-fg: var(--text-on-surface-3);
+		--feedback-toast-border: var(--border-on-surface-3);
+
+		/* @token-group Feedback / Layout */
+		--feedback-icon-size: var(--text-xl);
+		--feedback-toast-max: 24rem;
+		/** Stacking order is separate from the shadow/elevation treatment. */
+		--feedback-toast-layer: 30;
+
+		/* @token-group Tables / Role */
+		--table-bg: var(--surface-1);
+		--table-fg: var(--text-on-surface-1);
+		--table-secondary: var(--text-secondary-on-surface-1);
+		--table-header-bg: var(--surface-2);
+		--table-header-fg: var(--text-on-surface-2);
+		--table-row-hover-bg: var(--surface-2);
+		--table-row-hover-fg: var(--text-on-surface-2);
+		--table-border: var(--border-on-surface-1);
+		--table-footer-bg: var(--surface-2);
+
+		/* @token-group Tables / Layout */
+		--table-min-inline: 54rem;
+		--table-project-column: 14rem;
+	}
+}
