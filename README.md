@@ -234,6 +234,27 @@ The live-update browser test temporarily edits a spacing primitive and restores 
 
 `npm run preview` previews the production build locally in the Workers runtime.
 
+## Agent and crawler access
+
+- `/llms.txt` is the agent reading guide and page index; `/llm.txt` is an identical alias.
+- Page URLs return their actual server-rendered main content for `Accept: text/markdown`. HTML remains the browser default. `Vary: Accept` separates representations; errors retain their HTTP status. Markdown preserves headings, links, lists, code and tables, but cannot reproduce client-only measurements or interactions.
+- `/sitemap.xml` lists canonical URLs at `https://design.drusellers.com`, including fictional project details. `/robots.txt` references it. No invented modification dates or filter/query variants are included.
+- `/.well-known/search?q=typography` returns ranked Markdown results from page titles and summaries (not a full-text index). Queries must be 1–200 characters. HTML metadata, Markdown front matter and HTTP Link headers advertise agent resources.
+- `/tokens.json` exposes the existing build-generated CSS declaration catalog, including selectors, at-rules, aliases and sources—not flattened or computed values.
+- Crawler policy permits search and AI input/retrieval, while declining model training through Content Signals and explicit training-crawler blocks. These are preferences, not access-control enforcement.
+
+`src/server.ts` wraps TanStack's renderer and serves discovery resources without rendering the UI. Markdown parsing/conversion stays server-only. `src/agents/content.ts` owns discovery summaries, not lesson bodies or token values. Keep it aligned when adding/removing routes; the route-coverage unit test catches omissions, and project detail URLs come directly from fixtures. Sitemap and agent indexes are generated from this shared list at request time, so publishing needs no separately maintained XML file.
+
+```sh
+curl -i https://design.drusellers.com/sitemap.xml
+curl https://design.drusellers.com/robots.txt
+curl -H 'Accept: text/markdown' https://design.drusellers.com/tokens/spacing
+curl 'https://design.drusellers.com/.well-known/search?q=density'
+npx playwright test e2e/agents.spec.ts
+```
+
+After deploying, scan `https://design.drusellers.com` with [isitagentready.com](https://isitagentready.com/?profile=content), using the **Content Site** profile. DNS-AID/DNSSEC requires separate domain configuration; this implementation does not claim DNS discovery, OAuth, MCP, payment or commerce capabilities. Cloudflare zone-level bot policies and edge transformations can override application behavior, so verify the deployed endpoints rather than assuming local checks establish a public score.
+
 ## Deployment
 
 The site runs on Cloudflare Workers at https://design.drusellers.com. The custom domain in `wrangler.jsonc` lets Cloudflare manage DNS and HTTPS without changing the apex site. The default `workers.dev` hostname and preview URLs are disabled.

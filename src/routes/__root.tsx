@@ -5,6 +5,7 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { searchInstructions, siteOrigin } from "../agents/discovery";
 import { Workbench } from "../components/Workbench";
 import stylesheet from "../styles/index.css?url";
 import { themeBootScript } from "../themes/preference";
@@ -14,6 +15,13 @@ export const Route = createRootRoute({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{
+				name: "agent:endpoint",
+				content: `${siteOrigin}/.well-known/search?q={query}`,
+			},
+			{ name: "agent:instructions", content: searchInstructions },
+			{ name: "agent:method", content: "GET" },
+			{ name: "agent:documentation", content: `${siteOrigin}/llms.txt` },
 			{ title: "Design — a working vocabulary" },
 			{
 				name: "description",
@@ -21,7 +29,11 @@ export const Route = createRootRoute({
 					"A personal design workbench. CSS tokens, typography, and spacing, in practice.",
 			},
 		],
-		links: [{ rel: "stylesheet", href: stylesheet }],
+		links: [
+			{ rel: "stylesheet", href: stylesheet },
+			{ rel: "service-doc", href: "/llms.txt", type: "text/plain" },
+			{ rel: "sitemap", href: "/sitemap.xml", type: "application/xml" },
+		],
 	}),
 	shellComponent: RootDocument,
 	component: () => (
