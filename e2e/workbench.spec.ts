@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("sidebar separates reference, foundations, and structure without changing routes", async ({
 	page,
@@ -71,9 +72,7 @@ test("catalog filters, copies declarations, and resolves actual context values",
 	const rows = page.locator(".token-row");
 	await expect(rows).toHaveCount(3);
 	await expect(rows.first().locator(".computed-value")).toHaveText("1.5rem");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(rows.first().locator(".computed-value")).toHaveText("1rem");
 	await rows
 		.first()
@@ -92,9 +91,7 @@ test("nested specimens keep their density under a compact workbench", async ({
 	page,
 }) => {
 	await page.goto("/tokens/spacing");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(
 		page.locator('.density-example[data-density="comfortable"]'),
 	).toHaveCSS("padding-top", "24px");

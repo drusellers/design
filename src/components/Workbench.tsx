@@ -7,7 +7,9 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { markdownHref } from "../agents/discovery";
 import { useThemePreference } from "../themes/useThemePreference";
+import { AppearanceToggles } from "./controls/AppearanceToggles";
 import { Select } from "./controls/Select";
 import {
 	isComponentLab,
@@ -69,24 +71,43 @@ export function Workbench({ children }: { children: ReactNode }) {
 								<option value="dtools">dtools</option>
 							</Select>
 						</label>
-						<label htmlFor="workbench-density">
-							Density
-							<Select
-								id="workbench-density"
-								value={density}
-								disabled={!hydrated}
-								onChange={(event) => setDensity(event.target.value)}
-							>
-								<option value="comfortable">Comfortable</option>
-								<option value="compact">Compact</option>
-							</Select>
-						</label>
+						<AppearanceToggles
+							dark={
+								theme === "dark" ||
+								theme === "solarized-dark" ||
+								theme === "dtools"
+							}
+							compact={density === "compact"}
+							disabled={!hydrated}
+							onDarkChange={(dark) => {
+								let next = "light";
+								if (dark) next = "dark";
+								if (theme?.startsWith("solarized-")) next = `solarized-${next}`;
+								choosePreference(next);
+							}}
+							onCompactChange={(compact) => {
+								let next = "comfortable";
+								if (compact) next = "compact";
+								setDensity(next);
+							}}
+						/>
 					</div>
 				</header>
 				<div className="site-layout">
 					<WorkbenchNavigation lab={lab} />
 					<main id="content" tabIndex={-1} ref={main}>
 						{children}
+						{lab && (
+							<footer className="section muted">
+								<a href={markdownHref(pathname)} type="text/markdown">
+									Markdown for agents →
+								</a>
+								<p>
+									Generated from this page. Interactive behavior requires a
+									browser.
+								</p>
+							</footer>
+						)}
 					</main>
 				</div>
 				<footer className="site-footer muted">

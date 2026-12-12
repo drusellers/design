@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("spaces have separate navigation and share theme and density", async ({
 	page,
@@ -22,9 +23,7 @@ test("spaces have separate navigation and share theme and density", async ({
 	await page
 		.getByRole("combobox", { name: "Theme", exact: true })
 		.selectOption("dtools");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await lab.focus();
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL("/controls");
@@ -89,7 +88,7 @@ test("direct destinations and cross-links select the right space without moving 
 	).toHaveAttribute("aria-current", "page");
 	await page.goto("/controls");
 	await page
-		.getByRole("article", { name: "Light mode controls" })
+		.getByRole("article", { name: "light mode controls" })
 		.getByRole("link", { name: "Open typography guide" })
 		.click();
 	await expect(

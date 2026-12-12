@@ -7,6 +7,7 @@ import {
 	searchPages,
 	siteOrigin,
 } from "./content";
+import { markdownHref } from "./discovery";
 import { htmlToMarkdown, prefersMarkdown } from "./markdown";
 
 const SearchQuery = z.string().trim().min(1).max(200);
@@ -107,6 +108,9 @@ export async function handleAgentRequest(
 ): Promise<Response> {
 	const url = new URL(request.url);
 	const read = request.method === "GET" || request.method === "HEAD";
+	const markdownRequested =
+		url.searchParams.get("format") === "markdown" ||
+		prefersMarkdown(request.headers.get("Accept"));
 	if (discoveryPaths.has(url.pathname) && !read) {
 		const result = response("Method not allowed\n", "text/plain", 405);
 		result.headers.set("Allow", "GET, HEAD");
@@ -120,7 +124,7 @@ export async function handleAgentRequest(
 			renderRequest = new Request(request, { method: "GET" });
 		// Start's SSR handler rejects Accept: text/markdown. Render HTML internally,
 		// then negotiate the public representation below; keep URL/query intact.
-		if (read && prefersMarkdown(request.headers.get("Accept"))) {
+		if (read && markdownRequested) {
 			const renderHeaders = new Headers(renderRequest.headers);
 			renderHeaders.set("Accept", "text/html");
 			renderRequest = new Request(renderRequest, { headers: renderHeaders });
@@ -137,9 +141,9 @@ export async function handleAgentRequest(
 				headers.append("Vary", "Accept");
 			headers.append(
 				"Link",
-				`</llms.txt>; rel="service-doc"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/search?q={query}>; rel="search"; type="text/markdown"`,
+				`<${markdownHref(url.pathname)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="service-doc"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/search?q={query}>; rel="search"; type="text/markdown"`,
 			);
-			if (prefersMarkdown(request.headers.get("Accept"))) {
+			if (markdownRequested) {
 				const markdown = await htmlToMarkdown(await rendered.text(), url);
 				for (const name of [
 					"Content-Length",

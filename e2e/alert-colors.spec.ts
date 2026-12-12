@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { contrastRatio } from "../src/tokens/contrast";
+import { setDensity } from "./helpers/appearance";
 
 for (const theme of ["light", "dark", "solarized-light", "solarized-dark"]) {
 	for (const density of ["comfortable", "compact"]) {
@@ -10,9 +11,7 @@ for (const theme of ["light", "dark", "solarized-light", "solarized-dark"]) {
 			await page
 				.getByRole("combobox", { name: "Theme", exact: true })
 				.selectOption(theme);
-			await page
-				.getByRole("combobox", { name: "Density", exact: true })
-				.selectOption(density);
+			await setDensity(page, density);
 			const cards = page.locator(".feedback-meaning-grid .feedback-message");
 			await expect(cards).toHaveCount(4);
 			const colors = await cards.evaluateAll((elements) => {

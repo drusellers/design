@@ -64,6 +64,14 @@ function Overview() {
 						without rewriting a component.
 					</p>
 				</Link>
+				<Link className="chapter-card" to="/tokens/colors">
+					<span className="eyebrow">16 / Signal</span>
+					<h2>Colors & meaning ↗</h2>
+					<p>
+						Information, success, warning, danger, and neutral. Keep the
+						meaning; adapt the palette to each theme.
+					</p>
+				</Link>
 				<Link className="chapter-card" to="/tokens/surfaces">
 					<span className="eyebrow">04 / Context</span>
 					<h2>Surfaces ↗</h2>

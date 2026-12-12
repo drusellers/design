@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { contrastRatio } from "../src/tokens/contrast";
+import { setDensity } from "./helpers/appearance";
 
 for (const theme of ["solarized-light", "solarized-dark", "dtools"]) {
 	test(`${theme} resolves readable surfaces, actions, fields, and colorful feedback`, async ({
@@ -145,9 +146,7 @@ test("Solarized switches preserve work and neutral comparison contexts stay isol
 	await name.fill("Still editing");
 	const theme = page.getByRole("combobox", { name: "Theme", exact: true });
 	await expect(theme.locator("option")).toHaveCount(6);
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	for (const value of [
 		"solarized-light",
 		"solarized-dark",

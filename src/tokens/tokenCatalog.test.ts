@@ -99,6 +99,7 @@ describe("actual token CSS", () => {
 					"Elevation / Role",
 					"Tables / Role",
 					"Feedback / Role",
+					"Color / Intent",
 				].includes(token.group),
 		);
 		for (const token of defaults) {
@@ -208,6 +209,36 @@ describe("actual token CSS", () => {
 			}
 		}
 	});
+	it("defines paired semantic color roles and feedback aliases in every theme", () => {
+		for (const selector of [
+			":root",
+			'[data-theme="light"]',
+			'[data-theme="dark"]',
+			'[data-theme="solarized-light"]',
+			'[data-theme="solarized-dark"]',
+			'[data-theme="dtools"]',
+		]) {
+			const scoped = tokens.filter((token) => token.selector === selector);
+			expect(
+				scoped.filter((token) => token.group === "Color / Intent"),
+			).toHaveLength(15);
+			for (const role of ["info", "success", "warning", "danger", "neutral"]) {
+				for (const part of ["bg", "fg", "border"]) {
+					const name = `--color-${role}-${part}`;
+					expect(
+						scoped.find((token) => token.name === name)?.value,
+					).toBeTruthy();
+					if (role === "neutral") continue;
+					let tone = role;
+					if (role === "danger") tone = "error";
+					expect(
+						scoped.find((token) => token.name === `--feedback-${tone}-${part}`)
+							?.value,
+					).toBe(`var(${name})`);
+				}
+			}
+		}
+	});
 	it("maps feedback intent independently from announcement behavior", () => {
 		for (const tone of ["info", "success", "warning", "error"]) {
 			for (const name of [
@@ -231,6 +262,10 @@ describe("actual token CSS", () => {
 		expect(
 			parseTokens([
 				{ file: "base.css", css: readFileSync("src/styles/base.css", "utf8") },
+				{
+					file: "colors.css",
+					css: readFileSync("src/styles/colors.css", "utf8"),
+				},
 				{
 					file: "geometry.css",
 					css: readFileSync("src/styles/geometry.css", "utf8"),

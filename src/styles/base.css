@@ -160,6 +160,8 @@
 		font-size: var(--text-sm);
 	}
 	.context-controls {
+		margin-inline-start: auto;
+		align-items: end;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-stack);

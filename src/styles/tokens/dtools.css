@@ -72,23 +72,42 @@
 		--field-invalid-border: var(--dtools-error);
 		--field-error-fg: var(--dtools-error);
 
+		/* @token-group Color / Intent */
+		/** Paired, non-interactive intent colors. Meaning survives theme changes. */
+		--color-info-bg: var(--blue-950);
+		--color-info-fg: var(--blue-200);
+		--color-info-border: var(--blue-200);
+		--color-success-bg: var(--green-950);
+		--color-success-fg: var(--green-200);
+		--color-success-border: var(--green-200);
+		--color-warning-bg: var(--amber-950);
+		--color-warning-fg: var(--amber-200);
+		--color-warning-border: var(--amber-200);
+		--color-danger-bg: var(--red-950);
+		--color-danger-fg: var(--dtools-error);
+		--color-danger-border: var(--dtools-error);
+		/** Keep neutral achromatic: forest-green surfaces otherwise resemble success. */
+		--color-neutral-bg: var(--neutral-800);
+		--color-neutral-fg: var(--neutral-200);
+		--color-neutral-border: var(--neutral-200);
+
 		/* @token-group Feedback / Role */
-		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
-		--feedback-info-bg: var(--blue-950);
-		--feedback-info-fg: var(--blue-200);
-		--feedback-info-border: var(--blue-200);
-		--feedback-success-bg: var(--dtools-selected);
-		--feedback-success-fg: var(--dtools-action-hover);
-		--feedback-success-border: var(--dtools-action-hover);
-		--feedback-warning-bg: var(--amber-950);
-		--feedback-warning-fg: var(--amber-200);
-		--feedback-warning-border: var(--amber-200);
-		--feedback-error-bg: var(--red-950);
-		--feedback-error-fg: var(--dtools-error);
-		--feedback-error-border: var(--dtools-error);
-		--feedback-status-bg: var(--surface-2);
-		--feedback-status-fg: var(--text-on-surface-2);
-		--feedback-status-border: var(--border-strong);
+		/** Feedback consumes shared intent; urgency and interaction are separate. */
+		--feedback-info-bg: var(--color-info-bg);
+		--feedback-info-fg: var(--color-info-fg);
+		--feedback-info-border: var(--color-info-border);
+		--feedback-success-bg: var(--color-success-bg);
+		--feedback-success-fg: var(--color-success-fg);
+		--feedback-success-border: var(--color-success-border);
+		--feedback-warning-bg: var(--color-warning-bg);
+		--feedback-warning-fg: var(--color-warning-fg);
+		--feedback-warning-border: var(--color-warning-border);
+		--feedback-error-bg: var(--color-danger-bg);
+		--feedback-error-fg: var(--color-danger-fg);
+		--feedback-error-border: var(--color-danger-border);
+		--feedback-status-bg: var(--color-neutral-bg);
+		--feedback-status-fg: var(--color-neutral-fg);
+		--feedback-status-border: var(--color-neutral-border);
 		--feedback-toast-bg: var(--surface-3);
 		--feedback-toast-fg: var(--text-on-surface-3);
 		--feedback-toast-border: var(--border-on-surface-3);

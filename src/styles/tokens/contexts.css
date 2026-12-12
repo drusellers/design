@@ -69,20 +69,38 @@
 		--field-invalid-border: var(--neutral-950);
 		--field-error-fg: var(--neutral-950);
 
+		/* @token-group Color / Intent */
+		/** Paired, non-interactive intent colors. Meaning survives theme changes. */
+		--color-info-bg: var(--blue-50);
+		--color-info-fg: var(--blue-800);
+		--color-info-border: var(--blue-800);
+		--color-success-bg: var(--green-50);
+		--color-success-fg: var(--green-800);
+		--color-success-border: var(--green-800);
+		--color-warning-bg: var(--amber-50);
+		--color-warning-fg: var(--amber-800);
+		--color-warning-border: var(--amber-800);
+		--color-danger-bg: var(--red-50);
+		--color-danger-fg: var(--red-800);
+		--color-danger-border: var(--red-800);
+		--color-neutral-bg: var(--surface-2);
+		--color-neutral-fg: var(--text-on-surface-2);
+		--color-neutral-border: var(--border-strong);
+
 		/* @token-group Feedback / Role */
-		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
-		--feedback-info-bg: var(--blue-50);
-		--feedback-info-fg: var(--blue-800);
-		--feedback-info-border: var(--blue-800);
-		--feedback-success-bg: var(--green-50);
-		--feedback-success-fg: var(--green-800);
-		--feedback-success-border: var(--green-800);
-		--feedback-warning-bg: var(--amber-50);
-		--feedback-warning-fg: var(--amber-800);
-		--feedback-warning-border: var(--amber-800);
-		--feedback-error-bg: var(--red-50);
-		--feedback-error-fg: var(--red-800);
-		--feedback-error-border: var(--red-800);
+		/** Feedback consumes shared intent; urgency and interaction are separate. */
+		--feedback-info-bg: var(--color-info-bg);
+		--feedback-info-fg: var(--color-info-fg);
+		--feedback-info-border: var(--color-info-border);
+		--feedback-success-bg: var(--color-success-bg);
+		--feedback-success-fg: var(--color-success-fg);
+		--feedback-success-border: var(--color-success-border);
+		--feedback-warning-bg: var(--color-warning-bg);
+		--feedback-warning-fg: var(--color-warning-fg);
+		--feedback-warning-border: var(--color-warning-border);
+		--feedback-error-bg: var(--color-danger-bg);
+		--feedback-error-fg: var(--color-danger-fg);
+		--feedback-error-border: var(--color-danger-border);
 		--feedback-status-bg: var(--surface-2);
 		--feedback-status-fg: var(--text-on-surface-2);
 		--feedback-status-border: var(--border-strong);
@@ -205,20 +223,38 @@
 		--field-invalid-border: var(--navy-50);
 		--field-error-fg: var(--navy-50);
 
+		/* @token-group Color / Intent */
+		/** Paired, non-interactive intent colors. Meaning survives theme changes. */
+		--color-info-bg: var(--blue-950);
+		--color-info-fg: var(--blue-200);
+		--color-info-border: var(--blue-200);
+		--color-success-bg: var(--green-950);
+		--color-success-fg: var(--green-200);
+		--color-success-border: var(--green-200);
+		--color-warning-bg: var(--amber-950);
+		--color-warning-fg: var(--amber-200);
+		--color-warning-border: var(--amber-200);
+		--color-danger-bg: var(--red-950);
+		--color-danger-fg: var(--red-200);
+		--color-danger-border: var(--red-200);
+		--color-neutral-bg: var(--surface-2);
+		--color-neutral-fg: var(--text-on-surface-2);
+		--color-neutral-border: var(--border-strong);
+
 		/* @token-group Feedback / Role */
-		/** Intent colors reinforce words and symbols; they do not set announcement urgency. */
-		--feedback-info-bg: var(--blue-950);
-		--feedback-info-fg: var(--blue-200);
-		--feedback-info-border: var(--blue-200);
-		--feedback-success-bg: var(--green-950);
-		--feedback-success-fg: var(--green-200);
-		--feedback-success-border: var(--green-200);
-		--feedback-warning-bg: var(--amber-950);
-		--feedback-warning-fg: var(--amber-200);
-		--feedback-warning-border: var(--amber-200);
-		--feedback-error-bg: var(--red-950);
-		--feedback-error-fg: var(--red-200);
-		--feedback-error-border: var(--red-200);
+		/** Feedback consumes shared intent; urgency and interaction are separate. */
+		--feedback-info-bg: var(--color-info-bg);
+		--feedback-info-fg: var(--color-info-fg);
+		--feedback-info-border: var(--color-info-border);
+		--feedback-success-bg: var(--color-success-bg);
+		--feedback-success-fg: var(--color-success-fg);
+		--feedback-success-border: var(--color-success-border);
+		--feedback-warning-bg: var(--color-warning-bg);
+		--feedback-warning-fg: var(--color-warning-fg);
+		--feedback-warning-border: var(--color-warning-border);
+		--feedback-error-bg: var(--color-danger-bg);
+		--feedback-error-fg: var(--color-danger-fg);
+		--feedback-error-border: var(--color-danger-border);
 		--feedback-status-bg: var(--surface-2);
 		--feedback-status-fg: var(--text-on-surface-2);
 		--feedback-status-border: var(--border-strong);

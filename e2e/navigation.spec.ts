@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("wayfinding separates orientation, return context, and readiness", async ({
 	page,
@@ -303,9 +304,7 @@ test("navigation stays usable in themes, compact density, forced colors, and nar
 				.getByRole("link", { name: "Overview", exact: true }),
 		).toHaveAttribute("aria-current", "page");
 	}
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(summary).toHaveCSS("min-height", "40px");
 	await page.emulateMedia({ forcedColors: "active" });
 	await expect(summary).toHaveCSS("border-bottom-style", "solid");

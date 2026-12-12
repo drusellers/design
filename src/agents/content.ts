@@ -37,6 +37,12 @@ export const agentPages = [
 			"Spacing scale, semantic roles, nested comfortable and compact contexts.",
 	},
 	{
+		path: "/tokens/colors",
+		title: "Colors and meaning",
+		summary:
+			"Semantic information, success, warning, danger and neutral colors; Bootstrap conventions, Tailwind palettes and theme-aware CSS roles.",
+	},
+	{
 		path: "/tokens/surfaces",
 		title: "Surfaces",
 		summary:
@@ -89,8 +95,30 @@ export const agentPages = [
 			"Inline errors, banners, toasts, persistent status, empty states and recovery.",
 	},
 	{
+		path: "/selects",
+		title: "Selects",
+		summary: "Native selects with rich options and platform fallback.",
+	},
+	{
+		path: "/collapsibles",
+		title: "Collapsibles",
+		summary:
+			"Native disclosures with editable content and independent open states.",
+	},
+	{
+		path: "/info-panels",
+		title: "Info panels",
+		summary: "Five theme-aware static intent panel specimens.",
+	},
+	{
+		path: "/tokens/controls",
+		title: "Control principles",
+		summary:
+			"Action versus navigation, field semantics, loading, disabled and read-only states, and token responsibilities.",
+	},
+	{
 		path: "/controls",
-		title: "Controls",
+		title: "Buttons and fields",
 		summary:
 			"Native buttons, links, text inputs, states and accessible interactions.",
 	},

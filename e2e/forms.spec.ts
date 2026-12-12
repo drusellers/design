@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("forms group the task and associate an error summary with invalid fields", async ({
 	page,
@@ -142,9 +143,7 @@ test("form state survives theme and density changes and fits a narrow viewport",
 		await form.evaluate((element) => getComputedStyle(element).backgroundColor),
 	).not.toBe(before);
 	await expect(name).toHaveValue("Still editing");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(form.locator(".forms-fields").first()).toHaveCSS(
 		"row-gap",
 		"12px",

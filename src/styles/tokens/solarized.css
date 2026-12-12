@@ -102,35 +102,54 @@
 		--field-invalid-border: var(--solarized-red-ink);
 		--field-error-fg: var(--solarized-red-ink);
 
-		/* @token-group Feedback / Role */
-		--feedback-info-bg: color-mix(
+		/* @token-group Color / Intent */
+		/** Paired, non-interactive intent colors. Meaning survives theme changes. */
+		--color-info-bg: color-mix(
 			in oklab,
 			var(--solarized-base3) 90%,
 			var(--solarized-blue)
 		);
-		--feedback-info-fg: var(--solarized-blue-ink);
-		--feedback-info-border: var(--solarized-blue-ink);
-		--feedback-success-bg: color-mix(
+		--color-info-fg: var(--solarized-blue-ink);
+		--color-info-border: var(--solarized-blue-ink);
+		--color-success-bg: color-mix(
 			in oklab,
 			var(--solarized-base3) 90%,
 			var(--solarized-green)
 		);
-		--feedback-success-fg: var(--solarized-green-ink);
-		--feedback-success-border: var(--solarized-green-ink);
-		--feedback-warning-bg: color-mix(
+		--color-success-fg: var(--solarized-green-ink);
+		--color-success-border: var(--solarized-green-ink);
+		--color-warning-bg: color-mix(
 			in oklab,
 			var(--solarized-base3) 90%,
 			var(--solarized-yellow)
 		);
-		--feedback-warning-fg: var(--solarized-yellow-ink);
-		--feedback-warning-border: var(--solarized-yellow-ink);
-		--feedback-error-bg: color-mix(
+		--color-warning-fg: var(--solarized-yellow-ink);
+		--color-warning-border: var(--solarized-yellow-ink);
+		--color-danger-bg: color-mix(
 			in oklab,
 			var(--solarized-base3) 90%,
 			var(--solarized-red)
 		);
-		--feedback-error-fg: var(--solarized-red-ink);
-		--feedback-error-border: var(--solarized-red-ink);
+		--color-danger-fg: var(--solarized-red-ink);
+		--color-danger-border: var(--solarized-red-ink);
+		--color-neutral-bg: var(--surface-2);
+		--color-neutral-fg: var(--text-on-surface-2);
+		--color-neutral-border: var(--border-strong);
+
+		/* @token-group Feedback / Role */
+		/** Feedback consumes shared intent; urgency and interaction are separate. */
+		--feedback-info-bg: var(--color-info-bg);
+		--feedback-info-fg: var(--color-info-fg);
+		--feedback-info-border: var(--color-info-border);
+		--feedback-success-bg: var(--color-success-bg);
+		--feedback-success-fg: var(--color-success-fg);
+		--feedback-success-border: var(--color-success-border);
+		--feedback-warning-bg: var(--color-warning-bg);
+		--feedback-warning-fg: var(--color-warning-fg);
+		--feedback-warning-border: var(--color-warning-border);
+		--feedback-error-bg: var(--color-danger-bg);
+		--feedback-error-fg: var(--color-danger-fg);
+		--feedback-error-border: var(--color-danger-border);
 		--feedback-status-bg: color-mix(
 			in oklab,
 			var(--solarized-base3) 90%,
@@ -233,35 +252,54 @@
 		--field-invalid-border: var(--solarized-red-bright);
 		--field-error-fg: var(--solarized-red-bright);
 
-		/* @token-group Feedback / Role */
-		--feedback-info-bg: color-mix(
+		/* @token-group Color / Intent */
+		/** Paired, non-interactive intent colors. Meaning survives theme changes. */
+		--color-info-bg: color-mix(
 			in oklab,
 			var(--solarized-base03) 88%,
 			var(--solarized-blue)
 		);
-		--feedback-info-fg: var(--solarized-blue-bright);
-		--feedback-info-border: var(--solarized-blue-bright);
-		--feedback-success-bg: color-mix(
+		--color-info-fg: var(--solarized-blue-bright);
+		--color-info-border: var(--solarized-blue-bright);
+		--color-success-bg: color-mix(
 			in oklab,
 			var(--solarized-base03) 88%,
 			var(--solarized-green)
 		);
-		--feedback-success-fg: var(--solarized-green-bright);
-		--feedback-success-border: var(--solarized-green-bright);
-		--feedback-warning-bg: color-mix(
+		--color-success-fg: var(--solarized-green-bright);
+		--color-success-border: var(--solarized-green-bright);
+		--color-warning-bg: color-mix(
 			in oklab,
 			var(--solarized-base03) 88%,
 			var(--solarized-yellow)
 		);
-		--feedback-warning-fg: var(--solarized-yellow-bright);
-		--feedback-warning-border: var(--solarized-yellow-bright);
-		--feedback-error-bg: color-mix(
+		--color-warning-fg: var(--solarized-yellow-bright);
+		--color-warning-border: var(--solarized-yellow-bright);
+		--color-danger-bg: color-mix(
 			in oklab,
 			var(--solarized-base03) 88%,
 			var(--solarized-red)
 		);
-		--feedback-error-fg: var(--solarized-red-bright);
-		--feedback-error-border: var(--solarized-red-bright);
+		--color-danger-fg: var(--solarized-red-bright);
+		--color-danger-border: var(--solarized-red-bright);
+		--color-neutral-bg: var(--surface-2);
+		--color-neutral-fg: var(--text-on-surface-2);
+		--color-neutral-border: var(--border-strong);
+
+		/* @token-group Feedback / Role */
+		/** Feedback consumes shared intent; urgency and interaction are separate. */
+		--feedback-info-bg: var(--color-info-bg);
+		--feedback-info-fg: var(--color-info-fg);
+		--feedback-info-border: var(--color-info-border);
+		--feedback-success-bg: var(--color-success-bg);
+		--feedback-success-fg: var(--color-success-fg);
+		--feedback-success-border: var(--color-success-border);
+		--feedback-warning-bg: var(--color-warning-bg);
+		--feedback-warning-fg: var(--color-warning-fg);
+		--feedback-warning-border: var(--color-warning-border);
+		--feedback-error-bg: var(--color-danger-bg);
+		--feedback-error-fg: var(--color-danger-fg);
+		--feedback-error-border: var(--color-danger-border);
 		--feedback-status-bg: color-mix(
 			in oklab,
 			var(--solarized-base03) 82%,

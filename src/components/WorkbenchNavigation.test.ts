@@ -5,6 +5,9 @@ describe("workbench spaces", () => {
 	it("recognizes component and composed-pattern destinations, including nested routes", () => {
 		for (const path of [
 			"/controls",
+			"/selects",
+			"/collapsibles",
+			"/info-panels",
 			"/action-bars",
 			"/selection",
 			"/context-menus",

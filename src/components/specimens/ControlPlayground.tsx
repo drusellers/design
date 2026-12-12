@@ -9,14 +9,29 @@ type SaveState =
 	| { kind: "saving"; name: string }
 	| { kind: "saved"; name: string };
 
-export function ControlPlayground({ theme }: { theme: "light" | "dark" }) {
-	const { hydrated } = useWorkbench();
+export function ControlPlayground({ mode }: { mode: "light" | "dark" }) {
+	const { hydrated, theme: workbenchTheme } = useWorkbench();
+	let theme: string = mode;
+	let title = "Light mode";
+	if (mode === "dark") title = "Dark mode";
+	if (workbenchTheme.startsWith("solarized-")) {
+		theme = `solarized-${mode}`;
+		title = `Solarized ${mode} mode`;
+	}
+	if (workbenchTheme === "dtools") {
+		if (mode === "dark") {
+			theme = "dtools";
+			title = "dtools dark mode";
+		} else {
+			title = "Neutral light mode";
+		}
+	}
 	const [name, setName] = useState("Project notes");
 	const [error, setError] = useState("");
 	const [state, setState] = useState<SaveState>({ kind: "idle" });
 	const formRef = useRef<HTMLFormElement>(null);
 	const busy = state.kind === "saving";
-	const inputId = `project-name-${theme}`;
+	const inputId = `project-name-${mode}`;
 	useEffect(() => {
 		if (state.kind !== "saving") return;
 		const savedName = state.name;
@@ -49,15 +64,13 @@ export function ControlPlayground({ theme }: { theme: "light" | "dark" }) {
 	if (state.kind === "saving") message = "Saving a local demo draft…";
 	if (state.kind === "saved")
 		message = `Saved “${state.name}” locally for this demo.`;
-	let title = "Light mode";
-	if (theme === "dark") title = "Dark mode";
 
 	return (
 		<article
 			className="control-playground"
 			data-theme={theme}
 			data-surface="1"
-			aria-label={`${title} controls`}
+			aria-label={`${mode} mode controls`}
 		>
 			<h3>{title}</h3>
 			<form
@@ -118,14 +131,14 @@ export function ControlPlayground({ theme }: { theme: "light" | "dark" }) {
 			</div>
 			<div className="control-extra-fields">
 				<TextInput
-					id={`reference-${theme}`}
+					id={`reference-${mode}`}
 					label="Reference (read-only)"
 					hint="Focusable and copyable, but not editable."
 					value="DRAFT-001"
 					readOnly
 				/>
 				<TextInput
-					id={`unavailable-${theme}`}
+					id={`unavailable-${mode}`}
 					label="Unavailable field (disabled)"
 					hint="Not editable, focusable, or submitted."
 					value="Not available yet"

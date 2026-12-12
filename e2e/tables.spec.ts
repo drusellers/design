@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("projects filter by identity and status, and totals describe visible rows", async ({
 	page,
@@ -186,9 +187,7 @@ test("table density and theme preserve state, with a sticky identity column on n
 	await search.fill("PRJ");
 	const cell = page.locator(".projects-data-row").first().locator("td").first();
 	await expect(cell).toHaveCSS("padding-top", "12px");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(cell).toHaveCSS("padding-top", "8px");
 	const background = await cell.evaluate(
 		(element) => getComputedStyle(element).backgroundColor,

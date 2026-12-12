@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
-test("selects have reserved chevron space and keep native keyboard behavior", async ({
+test("selects use themed native pickers and keep native keyboard behavior", async ({
 	page,
 }) => {
 	await page.goto("/patterns/forms");
@@ -9,33 +10,22 @@ test("selects have reserved chevron space and keep native keyboard behavior", as
 		exact: true,
 	});
 	await expect(select).toBeEnabled();
-	await expect(select).toHaveCSS("appearance", "none");
+	await expect(select).toHaveCSS("appearance", "base-select");
 	await expect(select).toHaveCSS("min-height", "44px");
 	await expect(select).toHaveCSS("font-size", "16px");
 	await expect(select).toHaveCSS("padding-left", "16px");
-	await expect(select).toHaveCSS("padding-right", "40px");
+	await expect(select).toHaveCSS("padding-right", "16px");
 	const wrapper = page.locator(".control-select-wrap").filter({ has: select });
 	const icon = wrapper.locator("svg");
-	await expect(icon).toHaveCSS("pointer-events", "none");
-	const inset = await wrapper.evaluate((element) => {
-		const icon = element.querySelector("svg");
-		if (!icon) throw new Error("Missing chevron");
-		return (
-			element.getBoundingClientRect().right - icon.getBoundingClientRect().right
-		);
-	});
-	expect(inset).toBe(16);
+	await expect(icon).toBeHidden();
 	await select.focus();
 	// Native type-ahead works without automating a platform-owned popup.
 	await page.keyboard.press("f");
 	await expect(select).toHaveValue("failure");
 	await expect(select).toHaveCSS("outline-width", "2px");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(select).toHaveCSS("min-height", "40px");
-	await expect(select).toHaveCSS("padding-right", "32px");
-	await expect(icon).toHaveCSS("right", "12px");
+	await expect(select).toHaveCSS("padding-right", "12px");
 	await page
 		.getByRole("combobox", { name: "Theme", exact: true })
 		.selectOption("dark");

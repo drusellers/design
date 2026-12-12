@@ -166,6 +166,26 @@ describe("Markdown negotiation", () => {
 			expect(markdown).not.toContain(omitted);
 	});
 
+	it("serves explicit Markdown links without special headers and keeps HEAD bodyless", async () => {
+		for (const method of ["GET", "HEAD"]) {
+			const result = await handleAgentRequest(
+				request("/controls?format=markdown", {
+					method,
+					headers: { Accept: "text/html" },
+				}),
+				render,
+				[],
+			);
+			expect(result.headers.get("Content-Type")).toContain("text/markdown");
+			expect(result.headers.get("Link")).toContain(
+				'</controls?format=markdown>; rel="alternate"; type="text/markdown"',
+			);
+			const body = await result.text();
+			if (method === "HEAD") expect(body).toBe("");
+			else expect(body).toContain("# Lesson");
+		}
+	});
+
 	it("varies HTML and Markdown, preserves statuses and removes stale entity headers", async () => {
 		const browser = await handleAgentRequest(request("/controls"), render, []);
 		expect(browser.headers.get("Content-Type")).toContain("text/html");

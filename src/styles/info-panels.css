@@ -1,0 +1,14 @@
+@layer components {
+	.info-panel {
+		padding: var(--panel-padding);
+		border: var(--border-width) solid;
+		border-radius: var(--radius-panel);
+	}
+	.info-panel > p {
+		margin-block: 0 var(--space-inline);
+	}
+	.info-panel-list {
+		display: grid;
+		gap: var(--space-stack);
+	}
+}

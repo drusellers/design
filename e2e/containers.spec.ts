@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { contrastRatio, relativeLuminance } from "../src/tokens/contrast";
+import { setDensity } from "./helpers/appearance";
 
 test("containers document CSS-owned roles and draw proportional windows on a common ruler", async ({
 	page,
@@ -222,9 +223,7 @@ test("container guides follow CSS text size, preserve controls across themes, an
 	await expect(
 		page.locator('[data-window="5k2k"] .container-band-reading'),
 	).toHaveAttribute("width", "840");
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await page.setViewportSize({ width: 320, height: 780 });
 	expect(
 		await page.evaluate(

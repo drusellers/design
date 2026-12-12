@@ -2,7 +2,7 @@ import type { SelectHTMLAttributes } from "react";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {}
 
-/** Native selection behavior with a shared, inset decorative chevron. */
+/** Theme-matched native picker, with a decorative chevron on legacy browsers. */
 export function Select({
 	className = "",
 	children,
@@ -28,7 +28,7 @@ export function Select({
 				{...props}
 				multiple={multiple}
 				size={size}
-				className={`control-select ${className}`}
+				className={`control-select control-simple-select ${className}`}
 			>
 				{children}
 			</select>

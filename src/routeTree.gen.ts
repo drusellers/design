@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActionBarsRouteImport } from './routes/action-bars'
+import { Route as CollapsiblesRouteImport } from './routes/collapsibles'
 import { Route as ContextMenusRouteImport } from './routes/context-menus'
 import { Route as ControlsRouteImport } from './routes/controls'
+import { Route as InfoPanelsRouteImport } from './routes/info-panels'
 import { Route as NavigationRouteImport } from './routes/navigation'
 import { Route as SelectionRouteImport } from './routes/selection'
+import { Route as SelectsRouteImport } from './routes/selects'
 import { Route as NavigationIndexRouteImport } from './routes/navigation.index'
 import { Route as NavigationActivityRouteImport } from './routes/navigation.activity'
 import { Route as NavigationSettingsRouteImport } from './routes/navigation.settings'
@@ -24,7 +27,9 @@ import { Route as PatternsFormsRouteImport } from './routes/patterns.forms'
 import { Route as PatternsTablesRouteImport } from './routes/patterns.tables'
 import { Route as TokensIndexRouteImport } from './routes/tokens.index'
 import { Route as TokensAccessibilityRouteImport } from './routes/tokens.accessibility'
+import { Route as TokensColorsRouteImport } from './routes/tokens.colors'
 import { Route as TokensContainersRouteImport } from './routes/tokens.containers'
+import { Route as TokensControlsRouteImport } from './routes/tokens.controls'
 import { Route as TokensGeometryRouteImport } from './routes/tokens.geometry'
 import { Route as TokensHierarchyRouteImport } from './routes/tokens.hierarchy'
 import { Route as TokensNavigationRouteImport } from './routes/tokens.navigation'
@@ -47,6 +52,11 @@ const ActionBarsRoute = ActionBarsRouteImport.update({
   path: '/action-bars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollapsiblesRoute = CollapsiblesRouteImport.update({
+  id: '/collapsibles',
+  path: '/collapsibles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContextMenusRoute = ContextMenusRouteImport.update({
   id: '/context-menus',
   path: '/context-menus',
@@ -57,6 +67,11 @@ const ControlsRoute = ControlsRouteImport.update({
   path: '/controls',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InfoPanelsRoute = InfoPanelsRouteImport.update({
+  id: '/info-panels',
+  path: '/info-panels',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavigationRoute = NavigationRouteImport.update({
   id: '/navigation',
   path: '/navigation',
@@ -65,6 +80,11 @@ const NavigationRoute = NavigationRouteImport.update({
 const SelectionRoute = SelectionRouteImport.update({
   id: '/selection',
   path: '/selection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SelectsRoute = SelectsRouteImport.update({
+  id: '/selects',
+  path: '/selects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NavigationIndexRoute = NavigationIndexRouteImport.update({
@@ -112,9 +132,19 @@ const TokensAccessibilityRoute = TokensAccessibilityRouteImport.update({
   path: '/tokens/accessibility',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokensColorsRoute = TokensColorsRouteImport.update({
+  id: '/tokens/colors',
+  path: '/tokens/colors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TokensContainersRoute = TokensContainersRouteImport.update({
   id: '/tokens/containers',
   path: '/tokens/containers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokensControlsRoute = TokensControlsRouteImport.update({
+  id: '/tokens/controls',
+  path: '/tokens/controls',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TokensGeometryRoute = TokensGeometryRouteImport.update({
@@ -176,10 +206,13 @@ const TokensTypographyFacesRoute = TokensTypographyFacesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/action-bars': typeof ActionBarsRoute
+  '/collapsibles': typeof CollapsiblesRoute
   '/context-menus': typeof ContextMenusRoute
   '/controls': typeof ControlsRoute
+  '/info-panels': typeof InfoPanelsRoute
   '/navigation': typeof NavigationRouteWithChildren
   '/selection': typeof SelectionRoute
+  '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
   '/navigation/settings': typeof NavigationSettingsRoute
   '/patterns/card-overuse': typeof PatternsCardOveruseRoute
@@ -187,7 +220,9 @@ export interface FileRoutesByFullPath {
   '/patterns/forms': typeof PatternsFormsRoute
   '/patterns/tables': typeof PatternsTablesRouteWithChildren
   '/tokens/accessibility': typeof TokensAccessibilityRoute
+  '/tokens/colors': typeof TokensColorsRoute
   '/tokens/containers': typeof TokensContainersRoute
+  '/tokens/controls': typeof TokensControlsRoute
   '/tokens/geometry': typeof TokensGeometryRoute
   '/tokens/hierarchy': typeof TokensHierarchyRoute
   '/tokens/navigation': typeof TokensNavigationRoute
@@ -205,16 +240,21 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/action-bars': typeof ActionBarsRoute
+  '/collapsibles': typeof CollapsiblesRoute
   '/context-menus': typeof ContextMenusRoute
   '/controls': typeof ControlsRoute
+  '/info-panels': typeof InfoPanelsRoute
   '/selection': typeof SelectionRoute
+  '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
   '/navigation/settings': typeof NavigationSettingsRoute
   '/patterns/card-overuse': typeof PatternsCardOveruseRoute
   '/patterns/feedback': typeof PatternsFeedbackRoute
   '/patterns/forms': typeof PatternsFormsRoute
   '/tokens/accessibility': typeof TokensAccessibilityRoute
+  '/tokens/colors': typeof TokensColorsRoute
   '/tokens/containers': typeof TokensContainersRoute
+  '/tokens/controls': typeof TokensControlsRoute
   '/tokens/geometry': typeof TokensGeometryRoute
   '/tokens/hierarchy': typeof TokensHierarchyRoute
   '/tokens/navigation': typeof TokensNavigationRoute
@@ -232,10 +272,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/action-bars': typeof ActionBarsRoute
+  '/collapsibles': typeof CollapsiblesRoute
   '/context-menus': typeof ContextMenusRoute
   '/controls': typeof ControlsRoute
+  '/info-panels': typeof InfoPanelsRoute
   '/navigation': typeof NavigationRouteWithChildren
   '/selection': typeof SelectionRoute
+  '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
   '/navigation/settings': typeof NavigationSettingsRoute
   '/patterns/card-overuse': typeof PatternsCardOveruseRoute
@@ -243,7 +286,9 @@ export interface FileRoutesById {
   '/patterns/forms': typeof PatternsFormsRoute
   '/patterns/tables': typeof PatternsTablesRouteWithChildren
   '/tokens/accessibility': typeof TokensAccessibilityRoute
+  '/tokens/colors': typeof TokensColorsRoute
   '/tokens/containers': typeof TokensContainersRoute
+  '/tokens/controls': typeof TokensControlsRoute
   '/tokens/geometry': typeof TokensGeometryRoute
   '/tokens/hierarchy': typeof TokensHierarchyRoute
   '/tokens/navigation': typeof TokensNavigationRoute
@@ -263,10 +308,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/action-bars'
+    | '/collapsibles'
     | '/context-menus'
     | '/controls'
+    | '/info-panels'
     | '/navigation'
     | '/selection'
+    | '/selects'
     | '/navigation/activity'
     | '/navigation/settings'
     | '/patterns/card-overuse'
@@ -274,7 +322,9 @@ export interface FileRouteTypes {
     | '/patterns/forms'
     | '/patterns/tables'
     | '/tokens/accessibility'
+    | '/tokens/colors'
     | '/tokens/containers'
+    | '/tokens/controls'
     | '/tokens/geometry'
     | '/tokens/hierarchy'
     | '/tokens/navigation'
@@ -292,16 +342,21 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/action-bars'
+    | '/collapsibles'
     | '/context-menus'
     | '/controls'
+    | '/info-panels'
     | '/selection'
+    | '/selects'
     | '/navigation/activity'
     | '/navigation/settings'
     | '/patterns/card-overuse'
     | '/patterns/feedback'
     | '/patterns/forms'
     | '/tokens/accessibility'
+    | '/tokens/colors'
     | '/tokens/containers'
+    | '/tokens/controls'
     | '/tokens/geometry'
     | '/tokens/hierarchy'
     | '/tokens/navigation'
@@ -318,10 +373,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/action-bars'
+    | '/collapsibles'
     | '/context-menus'
     | '/controls'
+    | '/info-panels'
     | '/navigation'
     | '/selection'
+    | '/selects'
     | '/navigation/activity'
     | '/navigation/settings'
     | '/patterns/card-overuse'
@@ -329,7 +387,9 @@ export interface FileRouteTypes {
     | '/patterns/forms'
     | '/patterns/tables'
     | '/tokens/accessibility'
+    | '/tokens/colors'
     | '/tokens/containers'
+    | '/tokens/controls'
     | '/tokens/geometry'
     | '/tokens/hierarchy'
     | '/tokens/navigation'
@@ -348,16 +408,21 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActionBarsRoute: typeof ActionBarsRoute
+  CollapsiblesRoute: typeof CollapsiblesRoute
   ContextMenusRoute: typeof ContextMenusRoute
   ControlsRoute: typeof ControlsRoute
+  InfoPanelsRoute: typeof InfoPanelsRoute
   NavigationRoute: typeof NavigationRouteWithChildren
   SelectionRoute: typeof SelectionRoute
+  SelectsRoute: typeof SelectsRoute
   PatternsCardOveruseRoute: typeof PatternsCardOveruseRoute
   PatternsFeedbackRoute: typeof PatternsFeedbackRoute
   PatternsFormsRoute: typeof PatternsFormsRoute
   PatternsTablesRoute: typeof PatternsTablesRouteWithChildren
   TokensAccessibilityRoute: typeof TokensAccessibilityRoute
+  TokensColorsRoute: typeof TokensColorsRoute
   TokensContainersRoute: typeof TokensContainersRoute
+  TokensControlsRoute: typeof TokensControlsRoute
   TokensGeometryRoute: typeof TokensGeometryRoute
   TokensHierarchyRoute: typeof TokensHierarchyRoute
   TokensNavigationRoute: typeof TokensNavigationRoute
@@ -384,6 +449,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActionBarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collapsibles': {
+      id: '/collapsibles'
+      path: '/collapsibles'
+      fullPath: '/collapsibles'
+      preLoaderRoute: typeof CollapsiblesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/context-menus': {
       id: '/context-menus'
       path: '/context-menus'
@@ -398,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/info-panels': {
+      id: '/info-panels'
+      path: '/info-panels'
+      fullPath: '/info-panels'
+      preLoaderRoute: typeof InfoPanelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/navigation': {
       id: '/navigation'
       path: '/navigation'
@@ -410,6 +489,13 @@ declare module '@tanstack/react-router' {
       path: '/selection'
       fullPath: '/selection'
       preLoaderRoute: typeof SelectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/selects': {
+      id: '/selects'
+      path: '/selects'
+      fullPath: '/selects'
+      preLoaderRoute: typeof SelectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/navigation/': {
@@ -475,11 +561,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TokensAccessibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tokens/colors': {
+      id: '/tokens/colors'
+      path: '/tokens/colors'
+      fullPath: '/tokens/colors'
+      preLoaderRoute: typeof TokensColorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tokens/containers': {
       id: '/tokens/containers'
       path: '/tokens/containers'
       fullPath: '/tokens/containers'
       preLoaderRoute: typeof TokensContainersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokens/controls': {
+      id: '/tokens/controls'
+      path: '/tokens/controls'
+      fullPath: '/tokens/controls'
+      preLoaderRoute: typeof TokensControlsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tokens/geometry': {
@@ -608,16 +708,21 @@ const TokensTypographyRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActionBarsRoute: ActionBarsRoute,
+  CollapsiblesRoute: CollapsiblesRoute,
   ContextMenusRoute: ContextMenusRoute,
   ControlsRoute: ControlsRoute,
+  InfoPanelsRoute: InfoPanelsRoute,
   NavigationRoute: NavigationRouteWithChildren,
   SelectionRoute: SelectionRoute,
+  SelectsRoute: SelectsRoute,
   PatternsCardOveruseRoute: PatternsCardOveruseRoute,
   PatternsFeedbackRoute: PatternsFeedbackRoute,
   PatternsFormsRoute: PatternsFormsRoute,
   PatternsTablesRoute: PatternsTablesRouteWithChildren,
   TokensAccessibilityRoute: TokensAccessibilityRoute,
+  TokensColorsRoute: TokensColorsRoute,
   TokensContainersRoute: TokensContainersRoute,
+  TokensControlsRoute: TokensControlsRoute,
   TokensGeometryRoute: TokensGeometryRoute,
   TokensHierarchyRoute: TokensHierarchyRoute,
   TokensNavigationRoute: TokensNavigationRoute,

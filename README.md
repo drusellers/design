@@ -20,6 +20,7 @@ Open http://localhost:3000.
 - `/tokens/typography` — six roles, size / leading / tracking, weights, and reading specimens
 - `/tokens/typography/faces` — ten live font specimens, grouped by style, with brief explanations and editable comparison text
 - `/tokens/spacing` — scale, roles, and independently scoped density comparisons
+- `/tokens/colors` — semantic information, success, warning, danger, and neutral colors; Bootstrap/Tailwind context and all-theme comparisons
 - `/tokens/surfaces` — independent light/dark compositions, perception versus transparency, and browser-measured contrast pairings
 - `/tokens/geometry` — borders, radius, and elevation; matched light/dark compositions, scoped treatment controls, and nested corners
 - `/tokens/screens` — mobile, 4K, 5K, scaling/zoom estimates, live viewport measurements, and content-driven layout guidance
@@ -29,7 +30,11 @@ Open http://localhost:3000.
 - `/tokens/hierarchy` — plain-language information hierarchy, shared-content comparisons, and removable visual cues
 - `/patterns/card-overuse` — a card-overuse anti-pattern, quieter grouping alternatives, and purposeful card examples
 - `/patterns/feedback` — feedback placement, message meaning, live banners/toasts, persistent status, and empty-state recovery
-- `/controls` — button, text link, link button, and text input; frozen state matrix and live light/dark examples
+- `/controls` — button, text link, link button, and text input; frozen state matrix, theme-aware side-by-side light/dark examples, with separate sidebar pages for selects, collapsibles, and info panels
+- `/selects` — native workspace picker with rich options and platform fallback
+- `/collapsibles` — independent closed/open disclosures with editable content
+- `/info-panels` — five theme-aware static intent panels
+- `/tokens/controls` — control semantics, state responsibilities, and token guidance in Philosophy
 - `/action-bars` — reusable button groups, save/cancel, object actions, and narrow-screen wrapping
 - `/context-menus` — item right-click and navigation overflow menus, contextual actions, and keyboard/focus behavior
 - `/selection` — checkbox groups, mixed aggregate state, radio groups, immediate switches, and dependent native selects
@@ -41,11 +46,11 @@ Open http://localhost:3000.
 
 ### Workbench spaces
 
-The header switches between **Philosophy** (foundations, structure/usability, and card-overuse guidance) and **Component lab** (components and composed patterns). Each space has its own sidebar. The current route selects the space, including direct links and browser Back/Forward; existing URLs are unchanged. The lab opens at Controls. The token catalog is shared reference and opens in Philosophy. Links between lessons and specimens automatically select the appropriate space.
+The header switches between **Philosophy** (foundations, structure/usability, and card-overuse guidance) and **Component lab** (components and composed patterns). Each space has its own sidebar. The current route selects the space, including direct links and browser Back/Forward; existing URLs are unchanged. The lab opens at Buttons & fields (`/controls`). Selects (`/selects`), collapsibles (`/collapsibles`), and info panels (`/info-panels`) have their own sidebar destinations. Longer control guidance lives in Philosophy at `/tokens/controls`; the lab keeps specimens and brief operational instructions. The token catalog is shared reference and opens in Philosophy. Links between lessons and specimens automatically select the appropriate space.
 
 Theme and density remain shared during client-side navigation. Switching spaces is navigation, not draft preservation: leaving a specimen can discard its local edits. No components or tokens have been duplicated or extracted into a separate package.
 
-Theme and density controls apply to the workbench. Theme preference persists across visits in this browser; density still resets on a full reload.
+Theme and density controls apply to the workbench. Upper-right icon toggle buttons control Dark mode and Compact density. The Theme selector retains System and alternate palette choices; density uses only the icon toggle. Pressed means on; the icons depict the current state. The theme shortcut follows the resolved System mode, preserves the Solarized pair, and switches dtools to neutral light (dtools has no light variant). Choosing the shortcut saves an explicit theme preference; the Theme selector restores System or another palette. Theme preference persists across visits in this browser; density still resets on a full reload. The Buttons & fields lab includes independent interactive and disabled examples of the same reusable icon controls.
 
 ### Themes
 
@@ -138,11 +143,15 @@ The live example uses actual nested containers and unchanged realistic content. 
 
 ## Controls
 
-Native `Button`, labelled `TextInput`, and `Select` components live in `src/components/controls/`. Selects share field sizing, focus, hover, and disabled treatments. An inset, non-interactive chevron replaces the closed native indicator; the actual menu and keyboard semantics remain native. Forced-colors mode restores the native indicator. Multiple/size-based listboxes omit the decorative chevron. Navigation uses real anchors / TanStack links, with `control-link` or `control-button` styling—never an action button pretending to navigate.
+Native `Button`, labelled `TextInput`, and `Select` components live in `src/components/controls/`. Selects share field sizing, focus, hover, and disabled treatments. Single-choice dropdowns use `appearance: base-select` where supported, with theme-matched menus and plain options throughout the site. Legacy browsers retain a platform menu and an inset, non-interactive chevron. Forced-colors mode restores the platform picker and indicator. Multiple/size-based listboxes retain platform appearance without a decorative chevron. Navigation uses real anchors / TanStack links, with `control-link` or `control-button` styling—never an action button pretending to navigate.
+
+The `/selects` lab includes a workspace picker with card-like option titles, descriptions, and membership details. Supporting browsers opt into `appearance: base-select`; other browsers receive plain-text native options with the same information. Rich markup is added after feature detection, so server-rendered options remain compatible with legacy HTML parsers. Selection is local, with native keyboard and form behavior and no nested interactive controls.
+
+`Collapsible` wraps native `details` / `summary` with a full-width styled trigger, a stateful chevron, and arbitrary React children. The `/collapsibles` lab shows closed and initially open examples. Enter and Space toggle the focused trigger; hidden content stays mounted so local edits survive closing. Styling inherits the active theme and density, without animation. Keep essential instructions outside collapsed areas.
 
 The state matrix uses inert specimens and `data-preview-state` attributes that share CSS rules with the real pseudo-classes. It is deliberately not interactive. Unavailable navigation is plain text without an href.
 
-Live examples have associated hints/errors, visible keyboard focus, true disabled and read-only behavior, and a simulated 800ms local save. Nothing is sent to a server or persisted. Theme scopes are independent; density is inherited. No animation or essential color-only feedback is used.
+Live examples have associated hints/errors, visible keyboard focus, true disabled and read-only behavior, and a simulated 800ms local save. Nothing is sent to a server or persisted. Live controls compare the selected theme family’s light/dark pair and inherit density. dtools has no light variant, so its dark preview is paired with neutral light. Theme changes preserve each preview’s edits. No animation or essential color-only feedback is used.
 
 ## Action bars
 
@@ -173,6 +182,14 @@ The foundation and anti-pattern share one fictional brief in `src/content/review
 The foundation lets people remove type, spacing, or action emphasis independently. The card-overuse example can hide unnecessary borders and shadows while preserving its original padding and weak visual hierarchy—removing boxes alone is not presented as the solution.
 
 Cards remain appropriate for independent identities, destinations, and contained tasks. Positive examples use real links with no nested interactive elements. Deliberately weak visual specimens retain readable contrast and native heading/list semantics.
+
+## Colors and meaning
+
+`/tokens/colors` is the Philosophy color foundation. It explains the familiar Bootstrap contextual-color convention and distinguishes Tailwind’s pigment palettes from semantic intent. Information is blue, success green, warning yellow/amber, danger red, and neutral a theme-relative gray—not disabled or inherently secondary.
+
+`--color-{info,success,warning,danger,neutral}-{bg,fg,border}` defines fifteen paired, non-interactive roles in the default context and all five explicit themes. Existing feedback info/success/warning/error tokens alias these shared roles (`error` maps to `danger`). CSS remains the only value registry. Explicit contexts re-establish aliases so nested comparisons do not inherit resolved colors from an outer theme.
+
+The page follows the header theme and compares all five palettes independently. Browser tests check paired text/boundary contrast, theme switching, nested theme isolation, and narrow reflow. These are not solid-button or interaction-state tokens; controls are unchanged, with hover/pressed/focus/disabled mappings left for later work. Labels and symbols carry meaning without hue.
 
 ## Feedback and status
 
@@ -215,7 +232,7 @@ Navigation styling consumes existing semantic action, surface, spacing, and focu
 
 `/tokens/accessibility` treats readable structure, keyboard access, errors, and system preferences as foundations. Its native disclosure and local confirmation demonstrate predictable focus and intentionally quiet live regions.
 
-The review is recorded in [docs/accessibility-review.md](docs/accessibility-review.md). `npm run test:a11y` runs axe WCAG A/AA and best-practice checks on 22 representative routes in four themes, plus invalid-form, open-feedback, local-tab, unsaved-decision, invalid-selection, and switch-on states. Browser checks exercise skip links, page-change focus, disclosure, local announcements, 320 CSS px reflow, enlarged/spaced text, preference emulation, and unobscured narrow-screen keyboard targets. The HTML report retains axe violations and incomplete checks for inspection: `npx playwright show-report`.
+The review is recorded in [docs/accessibility-review.md](docs/accessibility-review.md). `npm run test:a11y` runs axe WCAG A/AA and best-practice checks on 27 representative routes in four themes, plus invalid-form, open-feedback, local-tab, unsaved-decision, invalid-selection, and switch-on states. Browser checks exercise skip links, page-change focus, disclosure, local announcements, 320 CSS px reflow, enlarged/spaced text, preference emulation, and unobscured narrow-screen keyboard targets. The HTML report retains axe violations and incomplete checks for inspection: `npx playwright show-report`.
 
 Only the two explicitly labeled, intentionally failing contrast patches on Surfaces are excluded from axe scans; independent tests verify their poor contrast. No rule is disabled across the workbench. Zero detected violations is not WCAG certification; real screen-reader/browser combinations, actual zoom, OS forced colors, and testing with disabled users remain human work.
 
@@ -237,6 +254,7 @@ The live-update browser test temporarily edits a spacing primitive and restores 
 ## Agent and crawler access
 
 - `/llms.txt` is the agent reading guide and page index; `/llm.txt` is an identical alias.
+- Each Component lab page ends with a **Markdown for agents** link using `?format=markdown`. HTML heads and HTTP Link headers advertise the Markdown alternate. Explicit Markdown URLs work without special request headers and support bodyless HEAD requests.
 - Page URLs return their actual server-rendered main content for `Accept: text/markdown`. HTML remains the browser default. `Vary: Accept` separates representations; errors retain their HTTP status. Markdown preserves headings, links, lists, code and tables, but cannot reproduce client-only measurements or interactions.
 - `/sitemap.xml` lists canonical URLs at `https://design.drusellers.com`, including fictional project details. `/robots.txt` references it. No invented modification dates or filter/query variants are included.
 - `/.well-known/search?q=typography` returns ranked Markdown results from page titles and summaries (not a full-text index). Queries must be 1–200 characters. HTML metadata, Markdown front matter and HTTP Link headers advertise agent resources.

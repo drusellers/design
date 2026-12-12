@@ -4,6 +4,9 @@ import { defaultTableSearch } from "../tables/projects";
 export function isComponentLab(pathname: string): boolean {
 	return [
 		"/controls",
+		"/selects",
+		"/collapsibles",
+		"/info-panels",
 		"/action-bars",
 		"/navigation",
 		"/selection",
@@ -70,6 +73,7 @@ export function WorkbenchNavigation({ lab }: { lab: boolean }) {
 					<nav aria-label="Foundations">
 						<Link to="/tokens/typography">Typography</Link>
 						<Link to="/tokens/spacing">Spacing & density</Link>
+						<Link to="/tokens/colors">Colors & meaning</Link>
 						<Link to="/tokens/surfaces">Surfaces</Link>
 						<Link to="/tokens/geometry">Borders, radius & elevation</Link>
 					</nav>
@@ -83,6 +87,7 @@ export function WorkbenchNavigation({ lab }: { lab: boolean }) {
 					</nav>
 					<p className="eyebrow sidebar-section">03 / Guidance</p>
 					<nav aria-label="Guidance">
+						<Link to="/tokens/controls">Control principles</Link>
 						<Link to="/patterns/card-overuse">Card overuse</Link>
 					</nav>
 				</>
@@ -91,7 +96,10 @@ export function WorkbenchNavigation({ lab }: { lab: boolean }) {
 				<>
 					<p className="eyebrow sidebar-section">01 / Components</p>
 					<nav aria-label="Components">
-						<Link to="/controls">Controls</Link>
+						<Link to="/controls">Buttons & fields</Link>
+						<Link to="/selects">Selects</Link>
+						<Link to="/collapsibles">Collapsibles</Link>
+						<Link to="/info-panels">Info panels</Link>
 						<Link to="/action-bars">Action bars</Link>
 						<Link to="/navigation">Navigation</Link>
 						<Link to="/selection">Selection controls</Link>

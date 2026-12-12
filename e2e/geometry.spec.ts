@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("geometry compares the same content using four separation treatments", async ({
 	page,
@@ -95,9 +96,7 @@ test("nested radius follows the actual inset and the matrix scrolls on mobile", 
 		"border-radius",
 		"7px",
 	);
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(page.locator(".geometry-nested-inner").last()).toHaveCSS(
 		"border-radius",
 		"7px",

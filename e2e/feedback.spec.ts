@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("static feedback is quiet, and inline errors and success use separate announcement channels", async ({
 	page,
@@ -191,9 +192,7 @@ test("feedback works in dark compact mode and the toast fits a narrow viewport",
 			(element) => getComputedStyle(element).backgroundColor,
 		),
 	).not.toBe(before);
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(page.getByLabel("Display name", { exact: true })).toHaveCSS(
 		"min-height",
 		"40px",

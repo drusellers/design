@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("selection guide keeps cardinality, grouping, and commit behavior explicit", async ({
 	page,
@@ -298,9 +299,7 @@ test("choice state survives themes/density and forced colors restore a native sw
 		).not.toBe(off);
 		await control.uncheck();
 	}
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await setDensity(page, "compact");
 	await expect(email.locator("..")).toHaveCSS("min-height", "40px");
 	await expect(email).toHaveCSS("width", "20px");
 	await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });

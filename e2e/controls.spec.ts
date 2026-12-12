@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("controls retain native semantics and show inert state specimens", async ({
 	page,
@@ -12,9 +13,9 @@ test("controls retain native semantics and show inert state specimens", async ({
 		.click();
 	await page
 		.getByRole("navigation", { name: "Components" })
-		.getByRole("link", { name: "Controls", exact: true })
+		.getByRole("link", { name: "Buttons & fields", exact: true })
 		.click();
-	await expect(page.locator("h1")).toHaveText("Make the next step obvious.");
+	await expect(page.locator("h1")).toHaveText("Buttons & fields");
 	const table = page.getByRole("table", { name: "Control state comparison" });
 	await expect(table.getByRole("row")).toHaveCount(6);
 	await expect(table.getByRole("button")).toHaveCount(0);
@@ -22,7 +23,7 @@ test("controls retain native semantics and show inert state specimens", async ({
 	await expect(table.locator(".control-unavailable")).not.toHaveAttribute(
 		"href",
 	);
-	const light = page.getByRole("article", { name: "Light mode controls" });
+	const light = page.getByRole("article", { name: "light mode controls" });
 	await expect(
 		light.getByRole("link", { name: "Open typography guide" }),
 	).toHaveAttribute("href", "/tokens/typography");
@@ -39,7 +40,7 @@ test("text inputs expose validation, readonly, disabled, loading, and local save
 	page,
 }) => {
 	await page.goto("/controls");
-	const light = page.getByRole("article", { name: "Light mode controls" });
+	const light = page.getByRole("article", { name: "light mode controls" });
 	const input = light.getByLabel("Project name", { exact: true });
 	await input.fill("");
 	await light.getByRole("button", { name: "Save draft", exact: true }).click();
@@ -86,9 +87,12 @@ test("actual hover, press, and keyboard focus match the state vocabulary", async
 	page,
 }) => {
 	await page.goto("/controls");
-	const light = page.getByRole("article", { name: "Light mode controls" });
+	const light = page.getByRole("article", { name: "light mode controls" });
 	const button = light.getByRole("button", { name: "Save draft", exact: true });
 	await expect(button).toBeEnabled();
+	await page
+		.getByRole("combobox", { name: "Theme", exact: true })
+		.selectOption("light");
 	const previewHover = await page
 		.locator('.control-matrix button[data-preview-state="hover"]')
 		.evaluate((element) => getComputedStyle(element).backgroundColor);
@@ -112,33 +116,44 @@ test("actual hover, press, and keyboard focus match the state vocabulary", async
 	);
 });
 
-test("control themes are independent, density is inherited, and the matrix scrolls on mobile", async ({
+test("live comparison follows the theme family without losing edits, inherits density, and fits mobile", async ({
 	page,
 }) => {
 	await page.goto("/controls");
-	await expect(page.locator("#project-name-light")).toBeEnabled();
-	const controls = page.locator(
-		".control-playground .control-input, .control-playground .control-button, .control-playground .control-link",
+	const playground = page.getByRole("article", { name: "light mode controls" });
+	const input = playground.getByLabel("Project name", { exact: true });
+	await input.fill("Keep this draft");
+	const theme = page.getByRole("combobox", { name: "Theme", exact: true });
+	await theme.selectOption("light");
+	const lightBackground = await input.evaluate(
+		(element) => getComputedStyle(element).backgroundColor,
 	);
-	const before = await controls.evaluateAll((elements) =>
-		elements.map((element) => {
-			const style = getComputedStyle(element);
-			return [style.color, style.backgroundColor, style.borderColor];
-		}),
-	);
-	await page
-		.getByRole("combobox", { name: "Theme", exact: true })
-		.selectOption("dark");
-	const after = await controls.evaluateAll((elements) =>
-		elements.map((element) => {
-			const style = getComputedStyle(element);
-			return [style.color, style.backgroundColor, style.borderColor];
-		}),
-	);
-	expect(after).toEqual(before);
-	await page
-		.getByRole("combobox", { name: "Density", exact: true })
-		.selectOption("compact");
+	await theme.selectOption("dark");
+	await expect(input).toHaveCSS("background-color", lightBackground);
+	const dark = page.getByRole("article", { name: "dark mode controls" });
+	await dark.getByLabel("Project name", { exact: true }).fill("Dark draft");
+	for (const [choice, lightTheme, darkTheme] of [
+		["light", "light", "dark"],
+		["dark", "light", "dark"],
+		["solarized-light", "solarized-light", "solarized-dark"],
+		["solarized-dark", "solarized-light", "solarized-dark"],
+		["dtools", "light", "dtools"],
+	]) {
+		await theme.selectOption(choice);
+		await expect(playground).toHaveAttribute("data-theme", lightTheme);
+		await expect(dark).toHaveAttribute("data-theme", darkTheme);
+		await expect(playground).toHaveCSS("color-scheme", "light");
+		await expect(dark).toHaveCSS("color-scheme", "dark");
+		await expect(input).toHaveValue("Keep this draft");
+		await expect(dark.getByLabel("Project name", { exact: true })).toHaveValue(
+			"Dark draft",
+		);
+		const darkBackground = await dark
+			.getByLabel("Project name", { exact: true })
+			.evaluate((element) => getComputedStyle(element).backgroundColor);
+		await expect(input).not.toHaveCSS("background-color", darkBackground);
+	}
+	await setDensity(page, "compact");
 	await expect(page.locator("#project-name-light")).toHaveCSS(
 		"min-height",
 		"40px",

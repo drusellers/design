@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("action bars preserve native keyboard behavior and save/cancel baselines", async ({
 	page,
@@ -57,9 +58,7 @@ test("action bars reflow and pass axe across themes and densities", async ({
 			.getByRole("combobox", { name: "Theme", exact: true })
 			.selectOption(theme);
 		for (const density of ["comfortable", "compact"]) {
-			await page
-				.getByRole("combobox", { name: "Density", exact: true })
-				.selectOption(density);
+			await setDensity(page, density);
 			const spacing = await page
 				.locator(".action-bar-example-form")
 				.evaluate((form) => {

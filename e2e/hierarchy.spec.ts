@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setDensity } from "./helpers/appearance";
 
 test("information hierarchy explains the cues without changing content or semantics", async ({
 	page,
@@ -135,9 +136,7 @@ test("hierarchy stays readable and reflows with theme, density, and narrow scree
 	for (const path of ["/tokens/hierarchy", "/patterns/card-overuse"]) {
 		await page.goto(path);
 		const specimen = page.locator('.review-brief[data-treatment="hierarchy"]');
-		await page
-			.getByRole("combobox", { name: "Density", exact: true })
-			.selectOption("comfortable");
+		await setDensity(page, "comfortable");
 		await expect(specimen.locator(".review-header")).toHaveCSS(
 			"row-gap",
 			"8px",
@@ -157,9 +156,7 @@ test("hierarchy stays readable and reflows with theme, density, and narrow scree
 		await page
 			.getByRole("combobox", { name: "Theme", exact: true })
 			.selectOption("dark");
-		await page
-			.getByRole("combobox", { name: "Density", exact: true })
-			.selectOption("compact");
+		await setDensity(page, "compact");
 		await expect(
 			page.locator('.review-brief[data-treatment="hierarchy"] .review-copy'),
 		).toHaveCSS("row-gap", "32px");
