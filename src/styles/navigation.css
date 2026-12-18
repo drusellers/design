@@ -62,6 +62,46 @@
 		color: var(--text-primary);
 		font-weight: var(--weight-heading);
 	}
+	.pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-stack) var(--space-group);
+	}
+	.pagination-summary {
+		margin: 0;
+		font-family: var(--font-ui);
+		font-variant-numeric: tabular-nums;
+	}
+	.pagination nav {
+		min-inline-size: 0;
+		margin-inline-start: auto;
+	}
+	.pagination ul {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--space-inline);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.pagination .control-button {
+		min-inline-size: var(--control-min-block);
+	}
+	.pagination-page .control-button {
+		font-variant-numeric: tabular-nums;
+	}
+	.pagination-page .control-button:not([aria-current="page"]) {
+		border: 0;
+	}
+	.pagination-page .control-button:not([aria-current="page"], :hover, :active) {
+		background: transparent;
+	}
+	.pagination-page [aria-current="page"] {
+		font-weight: var(--weight-heading);
+	}
 	.in-page-tabs {
 		display: grid;
 		gap: var(--space-stack);

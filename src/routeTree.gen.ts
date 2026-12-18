@@ -16,6 +16,7 @@ import { Route as ContextMenusRouteImport } from './routes/context-menus'
 import { Route as ControlsRouteImport } from './routes/controls'
 import { Route as InfoPanelsRouteImport } from './routes/info-panels'
 import { Route as NavigationRouteImport } from './routes/navigation'
+import { Route as PaginationRouteImport } from './routes/pagination'
 import { Route as SelectionRouteImport } from './routes/selection'
 import { Route as SelectsRouteImport } from './routes/selects'
 import { Route as NavigationIndexRouteImport } from './routes/navigation.index'
@@ -75,6 +76,11 @@ const InfoPanelsRoute = InfoPanelsRouteImport.update({
 const NavigationRoute = NavigationRouteImport.update({
   id: '/navigation',
   path: '/navigation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaginationRoute = PaginationRouteImport.update({
+  id: '/pagination',
+  path: '/pagination',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SelectionRoute = SelectionRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/controls': typeof ControlsRoute
   '/info-panels': typeof InfoPanelsRoute
   '/navigation': typeof NavigationRouteWithChildren
+  '/pagination': typeof PaginationRoute
   '/selection': typeof SelectionRoute
   '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/context-menus': typeof ContextMenusRoute
   '/controls': typeof ControlsRoute
   '/info-panels': typeof InfoPanelsRoute
+  '/pagination': typeof PaginationRoute
   '/selection': typeof SelectionRoute
   '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/controls': typeof ControlsRoute
   '/info-panels': typeof InfoPanelsRoute
   '/navigation': typeof NavigationRouteWithChildren
+  '/pagination': typeof PaginationRoute
   '/selection': typeof SelectionRoute
   '/selects': typeof SelectsRoute
   '/navigation/activity': typeof NavigationActivityRoute
@@ -313,6 +322,7 @@ export interface FileRouteTypes {
     | '/controls'
     | '/info-panels'
     | '/navigation'
+    | '/pagination'
     | '/selection'
     | '/selects'
     | '/navigation/activity'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/context-menus'
     | '/controls'
     | '/info-panels'
+    | '/pagination'
     | '/selection'
     | '/selects'
     | '/navigation/activity'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/controls'
     | '/info-panels'
     | '/navigation'
+    | '/pagination'
     | '/selection'
     | '/selects'
     | '/navigation/activity'
@@ -413,6 +425,7 @@ export interface RootRouteChildren {
   ControlsRoute: typeof ControlsRoute
   InfoPanelsRoute: typeof InfoPanelsRoute
   NavigationRoute: typeof NavigationRouteWithChildren
+  PaginationRoute: typeof PaginationRoute
   SelectionRoute: typeof SelectionRoute
   SelectsRoute: typeof SelectsRoute
   PatternsCardOveruseRoute: typeof PatternsCardOveruseRoute
@@ -482,6 +495,13 @@ declare module '@tanstack/react-router' {
       path: '/navigation'
       fullPath: '/navigation'
       preLoaderRoute: typeof NavigationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagination': {
+      id: '/pagination'
+      path: '/pagination'
+      fullPath: '/pagination'
+      preLoaderRoute: typeof PaginationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/selection': {
@@ -713,6 +733,7 @@ const rootRouteChildren: RootRouteChildren = {
   ControlsRoute: ControlsRoute,
   InfoPanelsRoute: InfoPanelsRoute,
   NavigationRoute: NavigationRouteWithChildren,
+  PaginationRoute: PaginationRoute,
   SelectionRoute: SelectionRoute,
   SelectsRoute: SelectsRoute,
   PatternsCardOveruseRoute: PatternsCardOveruseRoute,

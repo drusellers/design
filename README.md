@@ -37,6 +37,7 @@ Open http://localhost:3000.
 - `/tokens/controls` — control semantics, state responsibilities, and token guidance in Philosophy
 - `/action-bars` — reusable button groups, save/cancel, object actions, and narrow-screen wrapping
 - `/context-menus` — item right-click and navigation overflow menus, contextual actions, and keyboard/focus behavior
+- `/pagination` — URL-backed archive pages, result ranges, current-page and boundary states
 - `/selection` — checkbox groups, mixed aggregate state, radio groups, immediate switches, and dependent native selects
 - `/navigation` — breadcrumbs, routed sub-nav links, manual-activation panel tabs, contents links, and named returns
 - `/navigation/activity`, `/navigation/settings` — real sibling destinations with URL, title, breadcrumb, and current-section markers
@@ -232,7 +233,7 @@ Navigation styling consumes existing semantic action, surface, spacing, and focu
 
 `/tokens/accessibility` treats readable structure, keyboard access, errors, and system preferences as foundations. Its native disclosure and local confirmation demonstrate predictable focus and intentionally quiet live regions.
 
-The review is recorded in [docs/accessibility-review.md](docs/accessibility-review.md). `npm run test:a11y` runs axe WCAG A/AA and best-practice checks on 27 representative routes in four themes, plus invalid-form, open-feedback, local-tab, unsaved-decision, invalid-selection, and switch-on states. Browser checks exercise skip links, page-change focus, disclosure, local announcements, 320 CSS px reflow, enlarged/spaced text, preference emulation, and unobscured narrow-screen keyboard targets. The HTML report retains axe violations and incomplete checks for inspection: `npx playwright show-report`.
+The review is recorded in [docs/accessibility-review.md](docs/accessibility-review.md). `npm run test:a11y` runs axe WCAG A/AA and best-practice checks on 28 representative routes in four themes, plus invalid-form, open-feedback, local-tab, unsaved-decision, invalid-selection, and switch-on states. Browser checks exercise skip links, page-change focus, disclosure, local announcements, 320 CSS px reflow, enlarged/spaced text, preference emulation, and unobscured narrow-screen keyboard targets. The HTML report retains axe violations and incomplete checks for inspection: `npx playwright show-report`.
 
 Only the two explicitly labeled, intentionally failing contrast patches on Surfaces are excluded from axe scans; independent tests verify their poor contrast. No rule is disabled across the workbench. Zero detected violations is not WCAG certification; real screen-reader/browser combinations, actual zoom, OS forced colors, and testing with disabled users remain human work.
 

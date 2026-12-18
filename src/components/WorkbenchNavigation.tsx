@@ -11,6 +11,7 @@ export function isComponentLab(pathname: string): boolean {
 		"/navigation",
 		"/selection",
 		"/context-menus",
+		"/pagination",
 		"/patterns/forms",
 		"/patterns/tables",
 		"/patterns/feedback",
@@ -104,6 +105,13 @@ export function WorkbenchNavigation({ lab }: { lab: boolean }) {
 						<Link to="/navigation">Navigation</Link>
 						<Link to="/selection">Selection controls</Link>
 						<Link to="/context-menus">Context menus</Link>
+						<Link
+							to="/pagination"
+							search={{ page: 1 }}
+							activeOptions={{ includeSearch: false }}
+						>
+							Pagination
+						</Link>
 					</nav>
 					<p className="eyebrow sidebar-section">02 / Patterns</p>
 					<nav aria-label="Patterns">

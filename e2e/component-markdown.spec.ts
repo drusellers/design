@@ -12,6 +12,7 @@ test("component footers and head alternates expose working Markdown URLs", async
 		"/action-bars",
 		"/selection",
 		"/context-menus",
+		"/pagination",
 		"/navigation",
 		"/patterns/forms",
 		"/patterns/tables",

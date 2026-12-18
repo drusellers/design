@@ -21,6 +21,7 @@ export const accessibilityRoutes = [
 	"/info-panels",
 	"/tokens/controls",
 	"/selection",
+	"/pagination",
 	"/patterns/forms",
 	"/patterns/tables",
 	"/patterns/tables/atlas",

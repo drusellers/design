@@ -11,6 +11,7 @@ describe("workbench spaces", () => {
 			"/action-bars",
 			"/selection",
 			"/context-menus",
+			"/pagination",
 			"/navigation",
 			"/navigation/activity",
 			"/navigation/settings",

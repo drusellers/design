@@ -135,6 +135,12 @@ export const agentPages = [
 			"Right-click and overflow actions, keyboard navigation and focus restoration.",
 	},
 	{
+		path: "/pagination",
+		title: "Pagination",
+		summary:
+			"Shareable page links, result ranges, and first- and last-page states.",
+	},
+	{
 		path: "/selection",
 		title: "Selection controls",
 		summary:
